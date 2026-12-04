@@ -14,7 +14,7 @@
     "video"
   ],
   "scripts": {
-    "dev": "npm run dev -w @ai-guide/website",
+    "dev": "vite --config website/vite.config.ts --open",
     "dev:flyer": "npm run dev -w @ai-guide/flyer",
     "dev:video": "npm run dev -w @ai-guide/video",
     "check": "tsc --noEmit",
