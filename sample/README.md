@@ -1,0 +1,69 @@
+# 大学生のための生成AI活用ガイド：4媒体の作例
+
+同じ原稿・手順・配色を使ったWebサイト、編集可能なPowerPoint、A4チラシ、15秒動画です。ブラウザスライド・SNS画像は制作対象に含めません。
+
+## 起動
+
+Node.js 22.12以上とnpmを使用します。検証環境はLinux、Node.js 24.19.0、npm 11.17.0です。
+
+```sh
+cd sample
+npm ci
+npm run dev
+```
+
+Webサイトは `http://127.0.0.1:4173` で開きます。終了はCtrl+Cです。依存関係の導入後、Webの表示に外部API・外部フォント配信は必要ありません。
+
+| 操作 | `sample/` から実行するコマンド |
+| --- | --- |
+| Webサイト | `npm run dev` |
+| A4紙面のプレビュー | `npm run dev:flyer`（ポート4174） |
+| 動画の編集・プレビュー | `npm run dev:video`（Remotion Studio、ポート4175） |
+| TypeScriptの確認 | `npm run check` |
+| Web・チラシの静的ビルド | `npm run build` |
+| PPTX生成 | `npm run export:slide` |
+| PDF・PNG生成 | `npm run export:flyer` |
+| MP4・確認用フレーム・説明文生成 | `npm run export:video` |
+| 全媒体を再生成し、Webの配布ファイルも更新 | `npm run export` |
+| 生成済みファイルをWebの配布先へコピー | `npm run sync:downloads` |
+| ブラウザ・実ファイルの検証 | `npm test` |
+
+PDF・動画の生成にはChromiumが必要です。インストール済みChromeを検出できない場合は `npx playwright install chromium` を実行します。別のChromeを指定する場合は `CHROME_PATH` に実行ファイルの絶対パスを設定してください。Remotionは同じブラウザを利用します。
+
+## 作例と成果物
+
+| 媒体 | 内容・技術 | 生成物 |
+| --- | --- | --- |
+| [Webサイト](website/README.md) | React・Vite・CSS・SVG。7節、質問例のコピー、元レポート、他媒体のダウンロード | `website/dist/` |
+| [PowerPoint](slide/README.md) | PptxGenJS。本編5枚、文字・図形・グラフを編集可能に生成 | [ai-guide.pptx](slide/output/ai-guide.pptx) |
+| [A4チラシ](flyer/README.md) | React・CSS・Playwright。A4縦・片面の実践シート | [PDF](flyer/output/ai-guide.pdf)、[PNG](flyer/output/ai-guide.png) |
+| [動画](video/README.md) | React・Remotion。1920×1080、30fps、15秒、無音 | [MP4](video/output/ai-guide.mp4)、[説明文](video/output/description.md) |
+
+各 `output/` とWebの `public/downloads/` は作例として保存します。`dist/`・`node_modules/`・`test-results/` はGit管理外です。公開URLは未設定で、PPTX・紙面・動画では詳細ガイドを同梱の配布資料から参照します。
+
+Webのダウンロード用ファイルは作例として同梱しています。原稿や配色を変更した場合は `npm run export` で生成し直してください。`npm run build` だけではPDF・PPTX・MP4は更新されません。
+
+## 原稿と共通情報の編集
+
+- [編集方針](references/content.md)：媒体横断の意味と出典の扱い。
+- [原典確認記録](references/sources.md)：数値の確認状況と掲載判断。
+- `shared/content.ts`：共通タイトル、6手順、用途、確認事項、確認済み数値・出典。
+- `shared/tokens.ts`：配色とフォント。Web・紙面・動画に同じ色を使い、PPTX用に16進数へ変換。
+- 各媒体の `spec.md`：掲載内容と分量。
+- 各媒体の `design.md`：実際の寸法・文字・出力・検証方針。
+
+例えば、共通タイトルや主色を変更して `npm run export` を実行すると、4媒体とWebの配布ファイルに反映されます。媒体別の短縮原稿・配置はそれぞれのフォルダで編集します。生成物を直接直すと再生成で上書きされるため、継続する変更はソースに反映してください。
+
+## 検証
+
+`npm run build` → `npm run export` → `npm test` の順で確認できます。テストでは、ビルド済みWebの320・390・768・1440px表示、コピー成功と失敗時の代替操作、アンカー、元レポート、ダウンロード、外部通信なしでの表示を確認します。
+
+出力確認には `python3`、Popplerの `pdfinfo`・`pdftotext`、FFmpegの `ffprobe` を使用します。PPTXのOpenXMLを開き、5枚・ネイティブ文字／図形・グラフと埋め込みワークブックを確認します。PDFは1ページのA4と日本語抽出、MP4はH.264・30fps・450フレーム・15秒を確認します。結果は `test-results/report.json`、Webのスクリーンショットは同じフォルダに出力します。
+
+PowerPointでの見え方・文字編集は利用する端末でも確認してください。日本語フォントの差で折り返しが変わる場合があります。
+
+## 素材・依存関係
+
+写真・生成画像・音源は使用せず、文字、CSS、SVG、PowerPointのネイティブ要素で構成しています。Web・紙面・動画の日本語フォントは `@fontsource/noto-sans-jp` の400・700を同梱します。ライセンスは [SIL OFL 1.1](shared/assets/OFL-NotoSansJP.txt) です。PPTXは端末側の `Noto Sans CJK JP` を指定し、フォント自体は埋め込みません。
+
+Remotionの利用・配布には [公式ライセンス](https://www.remotion.dev/license) が適用されます。依存関係はロックファイルで固定し、間接依存の `ws`・`image-size`・`esbuild` は修正版を `overrides` で指定しています。

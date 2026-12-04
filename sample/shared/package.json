@@ -1,0 +1,4 @@
+{
+  "name": "@ai-guide/shared", "version": "1.0.0", "private": true, "type": "module",
+  "exports": { "./content": "./content.ts", "./tokens": "./tokens.ts", "./base.css": "./base.css" }
+}
