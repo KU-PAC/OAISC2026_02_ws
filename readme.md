@@ -12,6 +12,8 @@ AIを活用したWebサイト制作とデザインエンジニアリング入門
 | [ワークショップ企画案](docs/woekshop.md) | 対象者、学習内容、ハンズオン、運営準備、応用デモの方針 |
 | [Webプレゼンテーションツール開発構想](docs/presentation_tool.md) | Web上で発表するためのツールの技術構成、MVP要件、完成条件 |
 | [4媒体の作例・実行手順](sample/README.md) | Webサイト、編集可能なPPTX、A4研究ブリーフ、60秒研究要約動画の起動・出力・検証 |
+| [4媒体の制作テクニック](docs/production-techniques.md) | 今回実施した編集、図解、媒体別の設計、生成物と配布先の検証 |
+| [ブラウザ版ChatGPTでの再現](docs/chatgpt-reproduction/README.md) | 共通design.mdとレポートを添付して使うWeb・PPTX用プロンプトと比較手順 |
 
 `sample/` には、大学生の生成AI利用と学習成果を題材にしたWeb研究レビュー・編集可能なPPTX・A4研究ブリーフ・60秒研究要約動画の作例を実装している。起動・出力・検証は [sample/README.md](sample/README.md) を参照する。以下に記載する企画上の暫定案と、実装済み作例の仕様は区別する。
 

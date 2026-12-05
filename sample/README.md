@@ -4,6 +4,8 @@
 
 公開版：[大学生の生成AI利用と学習成果](https://student-ai-guide.dev.kupac.org)。AWSでの更新手順は [公開用README](../materials/infra/README.md) を参照してください。
 
+今回の編集・図解・媒体別の工夫は [制作テクニック](../docs/production-techniques.md) にまとめています。[ブラウザ版ChatGPTでの再現手順](../docs/chatgpt-reproduction/README.md) には、共通design.mdとレポートの2ファイルを添付して使える [Web用プロンプト](../docs/chatgpt-reproduction/website-prompt.md) と [PPTX用プロンプト](../docs/chatgpt-reproduction/slides-prompt.md) を用意しています。
+
 ## 起動
 
 Node.js 22.12以上とnpmを使用します。検証環境はLinux、Node.js 24.19.0、npm 11.17.0です。
