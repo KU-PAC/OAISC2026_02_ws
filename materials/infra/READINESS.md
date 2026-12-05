@@ -1,3 +1,18 @@
+# QRコードの追加・公開（2026年12月5日）
+
+公開URL：https://web-design-workshop.dev.kupac.org/
+
+47ページ・125段階の講義資料を公開しました。2ページ目にワークショップ登録・チェックイン、35ページ目にワークショップチェックアウト・スタジオ登録・スタジオチェックインのQRコードと同じURLへのリンクを追加しています。
+
+- `deploy.mjs --execute --site=materials`で講義資料を更新し、CloudFront無効化の完了を確認。
+- `verify.mjs --site=materials`で全13ファイルのSHA-256・MIME・キャッシュ指定、HTTPS、トップ、存在しない資源の応答を確認。
+- 公開URLの実ブラウザで2ページ目・35ページ目、5つのリンク先と新しいタブの指定、画像読み込みを確認。ブラウザエラー・取得失敗なし。
+- 公開画面に表示された5つのQRコードを読み取り、リンク先URLとの一致を確認。
+
+確認結果は`.build/materials-qr-publication.json`、公開画面は`.build/live-workshop-attendance.png`と`.build/live-studio-attendance.png`に保存しています。
+
+---
+
 # 講義資料の更新・公開（2026年12月5日 12:41 JST）
 
 公開URL：https://web-design-workshop.dev.kupac.org/

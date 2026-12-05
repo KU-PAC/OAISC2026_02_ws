@@ -356,6 +356,60 @@ svg text {
   grid-template-columns: 1fr 1fr;
   gap: 56px;
 }
+.attendance .heading {
+  margin-bottom: 24px;
+}
+.attendance-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+.attendance-count-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 1320px;
+  margin: 0 auto;
+}
+.attendance-card {
+  text-align: center;
+  border-top: 2px solid var(--line);
+  padding-top: 14px;
+}
+.attendance-order {
+  display: block;
+  font-size: 23px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.attendance-card h2 {
+  font-size: 31px;
+}
+.attendance-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: fit-content;
+  margin: 8px auto 0;
+  text-decoration: none;
+}
+.attendance-qr {
+  width: 360px;
+  height: 360px;
+  background: #fff;
+}
+.attendance-action {
+  font-size: 27px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.attendance-link:hover .attendance-action {
+  text-decoration-thickness: 3px;
+}
+.attendance-url {
+  margin-top: 10px;
+  font-size: 23px;
+  color: var(--muted);
+}
 .three-columns {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

@@ -5,6 +5,7 @@ import * as Dev from "./Development";
 import * as Design from "./Design";
 import * as Apply from "./Applications";
 import * as Workshop from "./Workshop";
+import * as Attendance from "./Attendance";
 export const scenes = [
   {
     id: "title",
@@ -13,6 +14,13 @@ export const scenes = [
     component: Opening.Title,
     dark: true,
     steps: ["講義のテーマ", "制作の進め方"],
+  },
+  {
+    id: "workshop-attendance",
+    section: "はじめに",
+    title: "ワークショップの登録・チェックイン",
+    component: Attendance.WorkshopAttendance,
+    steps: ["登録してチェックイン"],
   },
   {
     id: "goals",
@@ -242,6 +250,13 @@ export const scenes = [
     title: "ブラウザ版ChatGPTの作例",
     component: Apply.BrowserExamples,
     steps: ["ChatGPT Sitesを開く", "PPTXの作例を開く"],
+  },
+  {
+    id: "studio-attendance",
+    section: "制作実習",
+    title: "ワークショップからスタジオへの参加手続き",
+    component: Attendance.StudioAttendance,
+    steps: ["チェックアウト・スタジオ登録・チェックイン"],
   },
   {
     id: "hands-on",
