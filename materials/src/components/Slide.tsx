@@ -74,10 +74,14 @@ export function Note({ children }: { children: ReactNode }) {
     </div>
   );
 }
-export function Code({ label, children }: { label: string; children: string }) {
+export function Code({ label, children, layoutId = "code-example" }: {
+  label: string;
+  children: string;
+  layoutId?: string;
+}) {
   return (
     <motion.div
-      layoutId="code-example"
+      layoutId={layoutId}
       className="code-panel"
       transition={{ layout: { duration: 0.3 } }}
     >

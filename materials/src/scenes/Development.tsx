@@ -1,352 +1,77 @@
-import { motion } from "motion/react";
 import type { SceneProps } from "../engine/types";
-import { Browser, Card, Code, Focus, Note, Slide } from "../components/Slide";
+import { Browser, Card, Code, Flow, Focus, Note, Slide } from "../components/Slide";
+
+export function Overview({ step }: SceneProps) {
+  return <Slide title="Web開発は、設計・実装・確認を繰り返す" lead="完成した画面を一度で作るのではなく、小さく動かし、目的に合うかを確かめながら進めます。">
+    <Flow step={step} items={[
+      {title:"設計する", detail:"誰に何を伝えるか、内容・見た目・操作を決める"},
+      {title:"実装する", detail:"設計書を参照して、Codexがコードを編集する"},
+      {title:"動かして確かめる", detail:"ブラウザで読み、押し、幅を変えて評価する"},
+      {title:"仕上げる", detail:"修正を反映し、ビルドして配布用ファイルを作る"},
+    ]}/>
+    <div className="workflow-return">↶　気づいた問題を設計と実装に戻す</div>
+    <div className="two-columns compact"><Card title="人間が決める">目的・情報の正しさ・使いやすさ・完成の判断。</Card><Card title="Codexと進める">ファイル編集・コマンド実行・不具合調査・検証。</Card></div>
+    <Note>これから、各工程でどの道具が働くかを、実際の制作順に見ていきます。</Note>
+  </Slide>;
+}
 
 export function Stack({ step }: SceneProps) {
-  return (
-    <Slide
-      title="React・Vite・Node.jsは、役割が異なる"
-      lead="画面を作るライブラリと、開発を支えるツール・実行環境を区別します。"
-    >
-      <div className="stack-diagram">
-        <div className="stack-development">
-          <span className="eyebrow">開発するPC</span>
-          <Focus active={step >= 0}>
-            <div className="stack-layer">
-              <b>Node.js</b>
-              <span>JavaScriptをPC上で実行する環境</span>
-            </div>
-          </Focus>
-          <Focus active={step >= 1}>
-            <div className="stack-layer inset">
-              <b>npm</b>
-              <span>パッケージを導入・管理し、定義されたコマンドを実行</span>
-            </div>
-            <div className="stack-layer inset vite">
-              <b>Vite</b>
-              <span>開発サーバー・コード変換・ビルドを提供</span>
-            </div>
-          </Focus>
-          <div className="stack-source">
-            ソースコード：React / TypeScript / CSS
-          </div>
-        </div>
-        <svg className="stack-bridge" viewBox="0 0 150 230" aria-hidden="true">
-          <path d="M4 115h130m-18-12 18 12-18 12" />
-          <text x="70" y="77">
-            変換・配信
-          </text>
-        </svg>
-        <Focus active={step >= 2} className="stack-browser">
-          <Browser>
-            <div className="stack-react">
-              <svg viewBox="0 0 200 180" aria-hidden="true">
-                <g>
-                  <ellipse cx="100" cy="90" rx="88" ry="32" />
-                  <ellipse
-                    cx="100"
-                    cy="90"
-                    rx="88"
-                    ry="32"
-                    transform="rotate(60 100 90)"
-                  />
-                  <ellipse
-                    cx="100"
-                    cy="90"
-                    rx="88"
-                    ry="32"
-                    transform="rotate(120 100 90)"
-                  />
-                  <circle cx="100" cy="90" r="7" />
-                </g>
-              </svg>
-              <h2>React</h2>
-              <p>
-                部品と状態からUIを構築する。
-                <br />
-                今回のUIはブラウザで実行する。
-              </p>
-            </div>
-          </Browser>
-        </Focus>
-      </div>
-      <Note>Node.jsを使うことは、バックエンドを作ることを意味しません。</Note>
-    </Slide>
-  );
+  return <Slide title="まず、PCにプロジェクトと開発の道具を揃える" lead="リポジトリは設計書・ソース・実行手順のまとまり。クローンで同じファイルを自分のPCに用意します。">
+    <div className="setup-diagram"><div className="tool-box"><span className="eyebrow">GitHub</span><h2>サンプルレポジトリ</h2><p>設計書・原稿・コード<br/>package.json</p></div><b className="diagram-arrow">→<small>git clone</small></b><div className="tool-box wide"><span className="eyebrow">自分のPC / VS Code</span><h2>ワークスペースを開く</h2><p>ファイルを読む・Codexに依頼する</p><Focus active={step >= 1}><div className="tool-install"><b>npm ci</b><span>ロックファイルに従って<br/>必要な部品・道具を導入</span></div></Focus></div></div>
+    <div className="three-columns compact tool-captions"><Card title="Node.js">PCでJavaScriptの開発ツールを動かす実行環境。</Card><Card title="npm">ReactやViteなどのパッケージを導入し、コマンドを実行。</Card><Card title="VS Code + Codex">フォルダを開き、設計書を参照して編集と検証を進める。</Card></div>
+    <Note>この準備を、後半の実習で実際に操作します。Node.js 22.12以上・Git・Codexの認証を用意してください。</Note>
+  </Slide>;
+}
+
+export function Framework({ step }: SceneProps) {
+  return <Slide title="なぜフレームワークやUIライブラリを使うのか" lead="部品の再利用と、データに応じた画面更新の仕組みを使い、変更に対応しやすくするためです。">
+    <div className="two-columns framework-visual"><div><span className="eyebrow">部品を再利用する</span><div className="reusable-part"><b>共通のカード部品</b><span>見出し・説明・ボタン</span></div><div className="split-arrows">↙　　　　　　　↓　　　　　　　↘</div><div className="reused-cards">{["講義", "設計", "制作"].map(t=><div key={t}><b>{t}</b><span>詳細を見る</span></div>)}</div><p className="support-text">共通部品を直すと、同じ部品を使う箇所も揃う。</p></div>
+    <Focus active={step >= 1}><span className="eyebrow">状態から表示を作る</span><div className="ui-update"><div>操作する<b>メニューをクリック</b></div><span>↓</span><div>状態が変わる<b>閉じている → 開いている</b></div><span>↓</span><div>対応する画面を更新<b>メニュー項目が現れる</b></div></div></Focus></div>
+    <Note>今回はReactというUIライブラリを使います。構造と更新の共通処理を任せ、内容や体験の設計に集中できます。</Note>
+  </Slide>;
 }
 
 export function ViteFlow({ step }: SceneProps) {
-  return (
-    <Slide
-      title="開発中の確認と、配信用の生成を分ける"
-      lead="開発は変更しやすさを重視し、ビルドでは配信に使う静的ファイルを生成します。"
-    >
-      <div className="workflow-lanes">
-        <div className={`workflow-lane ${step === 0 ? "active" : ""}`}>
-          <span className="eyebrow">開発中</span>
-          <code>npm run dev</code>
-          <div className="workflow-line">
-            <span>ソースを編集</span>
-            <b>→</b>
-            <span>Viteが変更を反映</span>
-            <b>→</b>
-            <span>ブラウザで確認</span>
-          </div>
-          <p>
-            HMRにより、変更を素早く画面へ反映する。開発サーバーを起動したまま作業する。
-          </p>
-        </div>
-        <div className={`workflow-lane ${step >= 1 ? "active" : ""}`}>
-          <span className="eyebrow">完成状態の確認</span>
-          <code>npm run build</code>
-          <div className="workflow-line">
-            <span>React・TS・CSS</span>
-            <b>→</b>
-            <span>配信用ファイルを生成</span>
-            <b>→</b>
-            <span>dist/</span>
-          </div>
-          <p>
-            生成後に <code>npm run preview</code>{" "}
-            で確認する。previewは本番運用用のサーバーではない。
-          </p>
-        </div>
-      </div>
-      <Note>
-        これらは配布プロジェクトのpackage.jsonに定義するコマンドです。実行するフォルダも確認します。
-      </Note>
-    </Slide>
-  );
+  return <Slide title="開発サーバーを動かし、保存した変更を画面で確かめる" lead="Viteがソースをブラウザで動く形に変換し、ローカルのURLで配信します。">
+    <div className="workflow-lanes"><div className="workflow-lane active"><span className="eyebrow">sample/ で実行</span><code>npm run dev</code><div className="workflow-line"><span>VS Codeで編集・保存</span><b>→</b><span>Viteが変換・配信</span><b>→</b><span>ブラウザで表示</span></div><p>TSXは画面を記述するソース形式。ブラウザには変換後のJavaScriptとCSSなどが届きます。</p></div></div>
+    <Focus active={step >= 1}><div className="dev-feedback"><Browser address="http://127.0.0.1:4173"><div><h2>見出しを変更する</h2><p>ファイルを保存 → 画面に反映 → 実際に読んで判断</p></div></Browser><div><h2>動かしたまま編集する</h2><p>変更を素早く反映する仕組みで、確認と修正を繰り返せます。サーバーのターミナルは起動したままにします。</p></div></div></Focus>
+    <Note>開発サーバーのURLはターミナルのLocal欄で確認します。このサンプルの標準ポートは4173です。</Note>
+  </Slide>;
 }
 
-export function Components({ step }: SceneProps) {
-  return (
-    <Slide
-      title="Reactでは、画面を部品に分けて組み立てる"
-      lead="コンポーネントは、表示と処理をまとめた再利用可能なUIの部品です。"
-    >
-      <div className="two-columns component-layout">
-        <div className="component-tree">
-          <div className="tree-root">App</div>
-          <div className="tree-branches">
-            {[
-              "Header",
-              "Hero",
-              "EventInformation",
-              "EventCard × 3",
-              "Footer",
-            ].map((name, i) => (
-              <motion.div
-                key={name}
-                animate={{
-                  backgroundColor: step >= 1 && i === 3 ? "#0c2039" : "#eef2f6",
-                  color: step >= 1 && i === 3 ? "#ffffff" : "#0c2039",
-                  x: step >= 1 && i === 3 ? 14 : 0,
-                }}
-              >
-                <code>{name}</code>
-                <span>
-                  {
-                    [
-                      "ナビゲーション",
-                      "最も伝えたい内容",
-                      "開催概要",
-                      "繰り返す情報",
-                      "補足情報",
-                    ][i]
-                  }
-                </span>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-        <Browser>
-          <div className="component-preview">
-            <div className="component-block header">Header</div>
-            <div className="component-block hero">
-              Hero<p>学生向けAIイベント</p>
-            </div>
-            <div className="component-block info">EventInformation</div>
-            <div
-              className={`component-card-row ${step >= 1 ? "highlight" : ""}`}
-            >
-              {["講義", "設計", "制作"].map((t) => (
-                <div key={t}>
-                  <span>EventCard</span>
-                  <b>{t}</b>
-                </div>
-              ))}
-            </div>
-            <div className="component-block footer">Footer</div>
-          </div>
-        </Browser>
-      </div>
-      <Note>
-        {step === 0
-          ? "どの情報をまとめるかで、部品の分け方を考えます。"
-          : "同じ部品を再利用すると、見た目と動作を揃え、一括で修正しやすくなります。"}
-      </Note>
-    </Slide>
-  );
+export function Feedback({ step }: SceneProps) {
+  return <Slide title="画面を操作し、観察したことを修正へつなげる" lead="コードが動くことに加え、読者が必要な情報を読み、目的の操作をできるかを確認します。">
+    <Flow step={step} items={[
+      {title:"表示・操作", detail:"本文を読む。ボタンを押す。ウィンドウ幅を変える。"},
+      {title:"問題を記録", detail:"どこで、何が起き、どうなってほしいかを書く。"},
+      {title:"Codexへ修正依頼", detail:"観察・期待・再確認の条件を具体的に伝える。"},
+    ]}/><div className="workflow-return">↶　同じ操作・画面幅で再確認する</div>
+    <div className="two-columns compact"><Card title="観察したこと">狭い画面で、本文と画像が重なっている。</Card><Card title="期待すること">文章と画像を縦に並べ、本文を読める状態にする。</Card></div>
+    <Note>見た目や動作の変更が要件に関わる場合は、設計書にも反映します。</Note>
+  </Slide>;
 }
 
-export function Props({ step }: SceneProps) {
-  return (
-    <Slide
-      title="Propsは、部品へ渡すデータ"
-      lead="同じコンポーネントでも、文章や設定を渡し分けることで、異なる内容を表示できます。"
-    >
-      <div className="two-columns props-layout">
-        <Code label="App.tsx：同じ部品に異なるデータを渡す">
-          {
-            '<EventCard\n  title="講義"\n  description="Webの仕組みを学ぶ"\n/>\n\n<EventCard\n  title="制作"\n  description="自分のサイトを作る"\n/>'
-          }
-        </Code>
-        <div className="props-results">
-          {[
-            ["講義", "Webの仕組みを学ぶ"],
-            ["制作", "自分のサイトを作る"],
-          ].map(([t, d], i) => (
-            <Focus active={i <= step} key={t}>
-              <div className="props-arrow">title / description ↓</div>
-              <div className="example-event-card">
-                <span>EventCard</span>
-                <h2>{t}</h2>
-                <p>{d}</p>
-              </div>
-            </Focus>
-          ))}
-        </div>
-      </div>
-      <Note>
-        Propsは親から子へ渡します。子のコンポーネントは、受け取ったPropsを直接書き換えません。
-      </Note>
-    </Slide>
-  );
-}
-
-export function State({ step }: SceneProps) {
-  return (
-    <Slide
-      title="Stateが変わると、対応する画面が更新される"
-      lead="開閉などの変化する情報をStateで保持し、その値に応じてUIを記述します。"
-    >
-      <div className="two-columns state-layout">
-        <div>
-          <Code label="メニューの開閉：状態に対して表示を定義">
-            {
-              "const [open, setOpen] = useState(false);\n\n<button onClick={() => setOpen(!open)}>\n  メニュー\n</button>\n\n{open && <nav>\n  開催概要　プログラム\n</nav>}"
-            }
-          </Code>
-          <div className="state-value">
-            <span>現在のState</span>
-            <motion.code
-              key={step}
-              initial={{ opacity: 0.4 }}
-              animate={{ opacity: 1 }}
-            >
-              open = {step === 1 ? "true" : "false"}
-            </motion.code>
-          </div>
-        </div>
-        <div>
-          <Browser>
-            <div className="state-preview">
-              <div className="state-nav">
-                <b>学生向けイベント</b>
-                <span className="mock-button">メニュー</span>
-              </div>
-              <motion.div
-                className="state-menu"
-                initial={false}
-                animate={{
-                  height: step === 1 ? 80 : 0,
-                  opacity: step === 1 ? 1 : 0,
-                }}
-              >
-                <span>開催概要</span>
-                <span>プログラム</span>
-              </motion.div>
-              <div className="state-page">
-                <h2>AIとWeb制作を学ぶ</h2>
-                <p>講義と制作実習で、基本を確かめます。</p>
-              </div>
-            </div>
-          </Browser>
-          <div className="state-cycle">
-            <span>操作</span>
-            <b>→</b>
-            <span>Stateを更新</span>
-            <b>→</b>
-            <span>再描画</span>
-          </div>
-          <p className="support-text">
-            {
-              [
-                "初期状態：falseなので、メニューを表示しない。",
-                "クリック後：trueに更新し、メニューを表示する。",
-                "もう一度クリック：falseに戻し、メニューを閉じる。",
-              ][step]
-            }
-          </p>
-        </div>
-      </div>
-      <Note>
-        宣言的UI：変更の手順を並べるのではなく、「現在の状態なら何を表示するか」を定義します。
-      </Note>
-    </Slide>
-  );
-}
-
-export function TypeScript({ step }: SceneProps) {
-  return (
-    <Slide
-      title="TSXは、型とUIを一緒に記述する形式"
-      lead="TypeScriptはデータの型を検査し、JSXはJavaScriptの中でUIの構造を表します。"
-    >
-      <div className="two-columns">
-        <Code label="EventCard.tsx">
-          {
-            "type Props = {\n  title: string;\n  capacity: number;\n};\nfunction EventCard({ title, capacity }: Props) {\n  return <article>\n    <h2>{title}</h2>\n    <p>定員：{capacity}名</p>\n  </article>;\n}"
-          }
-        </Code>
-        <div className="explain-rows">
-          <Focus active={step === 0}>
-            <div>
-              <span className="eyebrow">TypeScript</span>
-              <h2>渡すデータの型を確認する</h2>
-              <p>
-                titleは文字列、capacityは数値。型の不一致を開発中に見つけやすくする。
-              </p>
-            </div>
-          </Focus>
-          <Focus active={step >= 1}>
-            <div>
-              <span className="eyebrow">JSX / TSX</span>
-              <h2>部品が返すUIを記述する</h2>
-              <p>
-                波括弧の中でデータを参照し、見出しや段落に埋め込む。TSXは型付きのJSX記述に使う拡張子。
-              </p>
-            </div>
-          </Focus>
-        </div>
-      </div>
-      <Note>
-        ブラウザにTSXをそのまま渡すのではなく、開発ツールでJavaScriptへ変換します。
-      </Note>
-    </Slide>
-  );
+export function BuildFlow({ step }: SceneProps) {
+  return <Slide title="完成したら、配信用ファイルを生成して確かめる" lead="ビルドはソースを配布用にまとめる処理。公開する場合は、その出力を配信先に置きます。">
+    <Flow step={step} items={[
+      {title:"ソース", detail:"React / TSX / CSS / 画像"},
+      {title:"ビルド", detail:"npm run buildで検査・変換・最適化"},
+      {title:"配信用ファイル", detail:"dist/内のHTML・CSS・JavaScriptなど"},
+      {title:"完成状態を確認", detail:"previewでブラウザ表示。公開時は配信先へ。"},
+    ]}/><div className="two-columns build-details"><Code label="リポジトリのルートから実行する例">{'npm --prefix sample run build\nnpm --prefix sample run preview -w @ai-guide/website'}</Code><Card title="確認するもの">文字・画像・リンク・動的な操作。開発中と同じように動くか、生成したファイルでも確かめます。</Card></div>
+    <Note>Web作例の出力はsample/website/dist/。今回の実習はローカル確認まで、インターネット公開は任意の次の工程です。</Note>
+  </Slide>;
 }
 
 export function Workspace({ step }: SceneProps) {
   const rows = [
-    ["design.md", "何を、誰に、どのように作るか"],
-    ["AGENTS.md", "AIが守る作業ルール"],
-    ["references/", "原稿・参考資料・素材の出典"],
-    ["public/assets/", "実際に表示する画像やロゴ"],
-    ["src/", "React・TypeScript・CSSの実装"],
-    ["package.json", "依存関係と実行コマンド"],
-    ["package-lock.json", "依存パッケージの解決結果を記録"],
+    ["design.md", "制作物共通のデザイン指針"],
+    ["sample/README.md", "起動・出力・検証の手順"],
+    ["sample/references/", "原稿・参考資料・素材の出典"],
+    ["sample/website/design.md", "今回のWeb制作の設計書"],
+    ["sample/website/src/", "Web画面とスタイルの実装"],
+    ["sample/package.json", "依存関係と実行コマンド"],
+    ["sample/package-lock.json", "依存パッケージの版を固定"],
   ];
   return (
     <Slide
@@ -355,7 +80,7 @@ export function Workspace({ step }: SceneProps) {
     >
       <div className="workspace-layout">
         <div className="file-tree">
-          <div className="file-tree-head">制作プロジェクト</div>
+          <div className="file-tree-head">OAISC2026_02_ws/</div>
           {rows.map(([name, detail], i) => (
             <div
               className={(step === 0 ? i < 4 : i >= 4) ? "active" : ""}

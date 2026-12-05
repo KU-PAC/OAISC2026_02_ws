@@ -1,13 +1,12 @@
+import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import type { SceneProps } from "../engine/types";
 import {
   Browser,
   Card,
   Code,
-  Flow,
   Focus,
   Note,
-  Reveal,
   Slide,
 } from "../components/Slide";
 
@@ -34,7 +33,7 @@ export function WebRoles({ step }: SceneProps) {
           [
             "JavaScript",
             "動作と状態の更新",
-            "setOpen(true);",
+            'detail.hidden = false;',
             "クリックに応答し、メニューや表示内容を変更する。",
           ],
         ].map(([name, title, code, detail], i) => (
@@ -55,73 +54,43 @@ export function WebRoles({ step }: SceneProps) {
   );
 }
 
-export function WebDemo({ step }: SceneProps) {
-  return (
-    <Slide
-      title="同じページに、見た目と動作を加える"
-      lead="右側の画面は実際のHTML要素です。段階を進めると、CSSとJavaScriptの役割を確認できます。"
-    >
-      <div className="two-columns demo-columns">
-        <div>
-          <div className="demo-tabs">
-            <span className={step === 0 ? "selected" : ""}>HTML</span>
-            <span className={step === 1 ? "selected" : ""}>CSS</span>
-            <span className={step === 2 ? "selected" : ""}>JavaScript</span>
-          </div>
-          <Code
-            label={
-              [
-                "構造を記述する",
-                "スタイルを指定する",
-                "操作に応じて表示を変える",
-              ][step]
-            }
-          >
-            {
-              [
-                "<h1>学生向けAIイベント</h1>\n<p>Web制作の基本を学びます。</p>\n<button>詳細を見る</button>",
-                ".event {\n  background: #0c2039;\n  color: #ffffff;\n  padding: 48px;\n}\nbutton { background: #c9ae76; }",
-                'button.addEventListener("click", () => {\n  detail.hidden = !detail.hidden;\n});\n\n// 操作後の表示を、次の画面で確認',
-              ][step]
-            }
-          </Code>
-          <p className="support-text">
-            {
-              [
-                "構造だけでも情報は表示できる。見出し、段落、ボタンには、それぞれ意味がある。",
-                "同じ構造にスタイルを適用すると、情報の優先順位と操作箇所が伝わりやすくなる。",
-                "JavaScriptは操作を受け取り、表示状態を更新する。この例では詳細を開く。",
-              ][step]
-            }
-          </p>
-        </div>
-        <Browser>
-          <div className={`event-demo ${step >= 1 ? "styled" : ""}`}>
-            <span className="example-label">説明用の架空イベント</span>
-            <h2>
-              学生向け
-              <br className={step === 0 ? "hidden" : ""} />
-              AIイベント
-            </h2>
-            <p>Web制作の基本を学びます。</p>
-            <button type="button" disabled>
-              詳細を見る
-            </button>
-            <Reveal show={step >= 2}>
-              <div className="event-detail">
-                プログラム
-                <br />
-                <strong>講義・設計・制作実習</strong>
-              </div>
-            </Reveal>
-          </div>
-        </Browser>
-      </div>
-      <Note>
-        ここでは段階表示で変化を再現します。実際の制作では、ボタン操作で開閉します。
-      </Note>
-    </Slide>
-  );
+export function Html({ step }: SceneProps) {
+  return <Slide title="HTML：情報を要素に分け、意味と親子関係を記す" lead="タグで見出し・段落・ボタンなどの役割を表し、入れ子で構造を作ります。">
+    <div className="two-columns language-detail">
+      <Code label="index.html：開始タグと終了タグで囲む">{'<main>\n  <h1>学生向けAIイベント</h1>\n  <p>Web制作の基本を学びます。</p>\n  <button>詳細を見る</button>\n</main>'}</Code>
+      <div><div className="html-tree"><b>main ─ ページの主要な内容</b><div><span>h1</span> 見出し</div><div><span>p</span> 説明文</div><div><span>button</span> 操作する要素</div></div>
+      <Focus active={step >= 1}><div className="small-callout">mainが親、h1・p・buttonが子。ブラウザはこの親子関係を読み取り、DOMという木構造として保持します。</div></Focus></div>
+    </div><Note>HTMLで情報の役割が決まると、読み上げやキーボード操作でも内容を伝えやすくなります。</Note>
+  </Slide>;
+}
+
+export function Css({ step }: SceneProps) {
+  return <Slide title="CSS：対象の要素を選び、見た目と配置を指定する" lead="同じHTMLでも、文字・色・余白・並べ方の指定によって見え方が変わります。">
+    <div className="two-columns language-detail"><div>
+      <Code label="style.css：セレクター → プロパティと値">{'h1 { color: #0c2039; }\n.event {\n  background: #eef2f6;\n  padding: 48px;\n}\nbutton { background: #c9ae76; }'}</Code>
+      <p className="support-text">h1は見出し要素、.eventはclassがeventの要素を選びます。colorは文字色、paddingは内側の余白です。</p>
+    </div><Browser><div className={`event-demo ${step >= 1 ? "styled" : ""}`}>
+      <span className="example-label">同じHTMLにCSSを適用</span><h2>学生向けAIイベント</h2><p>Web制作の基本を学びます。</p><button type="button" disabled>詳細を見る</button>
+    </div></Browser></div>
+    <Note>{step === 0 ? "次の段階でCSSを適用します。内容と構造を維持したまま、見た目を比べてください。" : "CSSを適用：配色・文字・余白が変わり、情報のまとまりと操作箇所が伝わります。"}</Note>
+  </Slide>;
+}
+
+export function JavaScript({ step }: SceneProps) {
+  const [manual, setManual] = useState<boolean | null>(null);
+  useEffect(() => setManual(null), [step]);
+  const open = manual ?? step === 1;
+  return <Slide title="JavaScript：操作を受け取り、表示をその場で変える" lead="ページ全体を読み直さずに、メニューの開閉・検索結果の絞り込み・入力チェックなどを行えます。">
+    <div className="two-columns language-detail"><div>
+      <Code label="クリックをきっかけに、DOMの表示を変更">{'const button = document.querySelector("button");\nconst detail = document.querySelector("#detail");\n\nbutton.addEventListener("click", () => {\n  detail.hidden = !detail.hidden;\n});'}</Code>
+      <div className="action-chain"><span>クリック</span><b>→</b><span>処理を実行</span><b>→</b><span>DOMを変更</span></div>
+    </div><div><Browser><div className="event-demo styled interactive-demo">
+      <span className="example-label">実際にボタンを押して確認できます</span><h2>学生向けAIイベント</h2><p>Web制作の基本を学びます。</p>
+      <button type="button" aria-expanded={open} aria-controls="detail" onClick={() => setManual(!open)}>{open ? "詳細を閉じる" : "詳細を見る"}</button>
+      <div id="detail" className="event-detail" hidden={!open}>プログラム<br/><strong>講義・設計・制作実習</strong></div>
+    </div></Browser><p className="support-text" aria-live="polite">現在：{open ? "詳細を表示" : "詳細を非表示"} ／ URLは変わらず、画面の一部だけが変化。</p></div></div>
+    <Note>段階表示でも「閉じる → 開く → 閉じる」を再現します。JavaScriptが状態を変え、ブラウザが画面を更新します。</Note>
+  </Slide>;
 }
 
 export function Url({ step }: SceneProps) {
@@ -323,44 +292,22 @@ export function Network({ step }: SceneProps) {
 }
 
 export function Rendering({ step }: SceneProps) {
-  return (
-    <Slide
-      title="ブラウザは、構造とスタイルから画面を描く"
-      lead="HTMLとCSSは、解析・位置計算・描画という処理を経て、表示につながります。"
-    >
-      <div className="render-sources">
-        <div>
-          <span>HTML</span>
-          <code>&lt;h1&gt;開催概要&lt;/h1&gt;</code>
-          <small>DOM：要素の構造</small>
-        </div>
-        <div>
-          <span>CSS</span>
-          <code>font-size: 32px;</code>
-          <small>スタイル：見た目の指定</small>
-        </div>
-      </div>
-      <Flow
-        step={step}
-        items={[
-          { title: "解析", detail: "DOMとスタイル情報を構築する" },
-          { title: "位置計算", detail: "表示する要素の位置と大きさを決める" },
-          { title: "描画・合成", detail: "文字や図形を描き、画面に表示する" },
-        ]}
-      />
-      <Reveal show={step >= 2}>
-        <div className="render-loop">
-          <svg viewBox="0 0 1500 55" aria-hidden="true">
-            <path d="M1420 2v35H80V2m-10 12 10-12 10 12" />
-          </svg>
-          <p>JavaScriptでDOMやスタイルを変更すると、必要な処理を再実行する。</p>
-        </div>
-      </Reveal>
-      <Note>
-        Webページは、プログラムから構造・見た目・状態を変更できる視覚表現です。
-      </Note>
-    </Slide>
-  );
+  return <Slide title="HTMLの木構造とCSSから、画面ができる" lead="DOM（Document Object Model）は、ページの要素を親子関係で保持し、プログラムから操作できる仕組みです。">
+    <svg className="dom-diagram" viewBox="0 0 1700 480" role="img" aria-label="HTMLをDOMの木構造に変換し、CSSを適用、位置と大きさを計算して描画する。JavaScriptはDOMを変更し表示を更新する。">
+      <defs><marker id="dom-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="currentColor" strokeWidth="1.5"/></marker></defs>
+      <g className="dom-box"><rect x="5" y="85" width="275" height="230" rx="8"/><text x="142" y="132" className="dom-title">HTML</text><text x="142" y="185">&lt;main&gt;</text><text x="142" y="235">&lt;h1&gt;案内&lt;/h1&gt;</text><text x="142" y="280">&lt;button&gt;詳細</text></g>
+      <path className="dom-line" d="M287 200H360" markerEnd="url(#dom-arrow)"/>
+      <g className="dom-box"><rect x="370" y="85" width="405" height="230" rx="8"/><text x="572" y="128" className="dom-title">DOM：要素の木構造</text><rect x="505" y="150" width="135" height="48" rx="4"/><text x="572" y="183">main</text><path className="dom-line" d="M572 198V223M475 223H670M475 223V247M670 223V247"/><rect x="409" y="247" width="132" height="48" rx="4"/><text x="475" y="280">h1</text><rect x="600" y="247" width="145" height="48" rx="4"/><text x="672" y="280">button</text></g>
+      <g className="dom-css"><rect x="810" y="5" width="355" height="65" rx="6"/><text x="987" y="48">CSS：色・文字・余白</text><path className="dom-line" d="M987 70V140" markerEnd="url(#dom-arrow)"/></g>
+      <path className="dom-line" d="M782 200H852" markerEnd="url(#dom-arrow)"/>
+      <g className="dom-box" opacity={step >= 1 ? 1 : .35}><rect x="865" y="150" width="300" height="165" rx="8"/><text x="1015" y="195" className="dom-title">位置・大きさを計算</text><rect x="904" y="220" width="215" height="25" strokeDasharray="6 4"/><rect x="904" y="260" width="125" height="30" strokeDasharray="6 4"/></g>
+      <path className="dom-line" d="M1172 230H1262" markerEnd="url(#dom-arrow)"/>
+      <g className="dom-box" opacity={step >= 2 ? 1 : .35}><rect x="1275" y="85" width="410" height="230" rx="8"/><text x="1480" y="132" className="dom-title">描画して表示</text><text x="1480" y="204" className="dom-page-title">イベントの案内</text><rect className="dom-button" x="1380" y="237" width="200" height="51" rx="4"/><text x="1480" y="273">詳細を見る</text></g>
+      <g opacity={step >= 2 ? 1 : .25}><path className="dom-line dom-feedback" d="M1480 325V390H572V322" markerEnd="url(#dom-arrow)"/><rect className="dom-js" x="690" y="354" width="680" height="65" rx="6"/><text x="1030" y="397">操作 → JavaScriptでDOMを変更 → 再計算・再描画</text></g>
+    </svg>
+    <div className="explanation-strip"><span className="explanation-number">0{step + 1}</span><p>{["HTMLのタグが、mainを親、見出しやボタンを子とするDOMの木になります。", "DOMにCSSを組み合わせ、表示する要素の位置と大きさを決めます。", "文字や図形を画面に描きます。DOMやスタイルの変更時は、必要な処理をやり直します。"][step]}</p></div>
+    <Note>DOMはHTMLの元ファイルそのものとは異なります。JavaScriptで表示中のDOMを変えても、元ファイルは自動保存されません。</Note>
+  </Slide>;
 }
 
 export function Local({ step }: SceneProps) {
@@ -416,62 +363,6 @@ export function Local({ step }: SceneProps) {
       <Note>
         localhostのURLを他の人に送っても、その人のPCからあなたのページは開けません。
       </Note>
-    </Slide>
-  );
-}
-
-export function DevTools({ step }: SceneProps) {
-  const tabs = ["Elements", "Network", "Console", "Device Toolbar"];
-  return (
-    <Slide
-      title="開発者ツールで、画面の根拠を調べる"
-      lead="表示だけで判断せず、構造・取得ファイル・エラー・画面幅を確かめます。"
-    >
-      <div className="devtools-layout">
-        <Browser>
-          <div className="devtools-page">
-            <h2>学生向けAIイベント</h2>
-            <p>Web制作の基本を学びます。</p>
-            <span>開催概要を見る</span>
-          </div>
-          <div className="devtools">
-            <div className="devtools-tabs">
-              {tabs.map((t, i) => (
-                <span key={t} className={step === i ? "active" : ""}>
-                  {t}
-                </span>
-              ))}
-            </div>
-            <pre>
-              {
-                [
-                  "<main>\n  <h1>学生向けAIイベント</h1>\n  <p>Web制作の基本を学びます。</p>\n</main>\n\nh1 { color: #0c2039; }",
-                  "名前                 状態        種類\nindex.html          200         document\nindex.css           200         stylesheet\nmain.js             200         script\nlogo.svg            200         image",
-                  '> console.log("ページを確認")\nページを確認\n\nエラーが出たら、本文と発生した操作を記録する。',
-                  "画面幅を変更して確認\n\n□ 文字が重なっていないか\n□ 横方向にはみ出していないか\n□ ボタンを操作できるか",
-                ][step]
-              }
-            </pre>
-          </div>
-        </Browser>
-        <div className="devtools-explain">
-          <span className="eyebrow">講師による実演</span>
-          <h2>{tabs[step]}</h2>
-          <p>
-            {
-              [
-                "DOMの構造と適用中のCSSを見る。文字色や余白をその場で変更し、見た目との関係を確かめる。",
-                "ブラウザが要求したファイル、状態コード、取得にかかった時間などを調べる。",
-                "JavaScriptの出力とエラーを調べる。赤い表示の有無だけでなく、エラー本文を読む。",
-                "狭い画面幅を再現する。表示と操作の確認に使い、最後は可能な範囲で実機でも確認する。",
-              ][step]
-            }
-          </p>
-          <div className="small-callout">
-            Elementsでの一時的な変更は、通常、ソースファイルには保存されません。
-          </div>
-        </div>
-      </div>
     </Slide>
   );
 }

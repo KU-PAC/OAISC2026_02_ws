@@ -1,213 +1,62 @@
-import { motion } from "motion/react";
 import type { SceneProps } from "../engine/types";
-import { Card, Code, Focus, Note, Reveal, Slide } from "../components/Slide";
+import { Card, Code, Focus, Note, Slide } from "../components/Slide";
+const guide = "https://student-ai-guide.dev.kupac.org";
+const repo = "https://github.com/KU-PAC/OAISC2026_02_ws";
+const siteExample = "https://student-ai-learning-review-jp.belovedmonk6.chatgpt.site/";
+const pptxExample = "https://docs.google.com/presentation/d/100vvARO1qsVfwiNCYxVxYjaQfuNPDk6-/edit?usp=sharing&ouid=106833457352821208060&rtpof=true&sd=true";
 
 export function Media({ step }: SceneProps) {
-  return (
-    <Slide
-      title="設計情報を共有し、媒体ごとに表現を作る"
-      lead="Webで扱う文章・素材・デザイン設定は、スライド、チラシ、動画にも活用できます。"
-    >
-      <div className="media-diagram">
-        <div className="media-source">
-          <span className="eyebrow">共通で管理する情報</span>
-          <h2>イベント情報</h2>
-          <p>名称・説明・対象者・素材</p>
-          <div className="media-source-divider" />
-          <h2>デザイン設定</h2>
-          <p>配色・フォント・余白</p>
-        </div>
-        <svg
-          className="media-branches"
-          viewBox="0 0 300 570"
-          aria-hidden="true"
-        >
-          {[65, 205, 345, 485].map((y, i) => (
-            <motion.path
-              key={y}
-              d={`M0 275H120V${y}H295`}
-              animate={{ pathLength: step >= i ? 1 : 0.12 }}
-              transition={{ duration: 0.5 }}
-            />
-          ))}
-        </svg>
-        <div className="media-outputs">
-          {[
-            ["Webサイト", "React + Vite / Web"],
-            ["スライド", "React / Web、PptxGenJS / PPTX"],
-            ["チラシ・画像", "React + CSS + Playwright / PDF・PNG"],
-            ["動画", "React + Remotion / MP4"],
-          ].map(([t, d], i) => (
-            <Focus active={i <= step} key={t}>
-              <div className="media-output">
-                <h2>{t}</h2>
-                <p>{d}</p>
-              </div>
-            </Focus>
-          ))}
-        </div>
-      </div>
-      <Note>
-        情報は共有できますが、画面比率・読む距離・操作・出力形式に合わせたレイアウトが必要です。
-      </Note>
-    </Slide>
-  );
+  return <Slide title="同じ研究レビューを、4つの媒体で伝える" lead="原稿・データ・デザイン設定を共有し、読む場面と出力形式に合わせて表現を変えます。">
+    <div className="media-diagram"><div className="media-source"><span className="eyebrow">今回の作例で共有する情報</span><h2>大学生の生成AI利用と学習成果</h2><p>原稿・調査データ・出典</p><div className="media-source-divider"/><h2>デザイン設定</h2><p>配色・フォント・図表</p></div>
+      <svg className="media-branches" viewBox="0 0 300 570" aria-hidden="true">{[65,205,345,485].map(y=><path key={y} d={`M0 275H120V${y}H295`}/>)}</svg>
+      <div className="media-outputs">{[["Webサイト", "詳しく読む・操作して確かめる"],["PowerPoint", "本編5枚＋文献1枚で発表する"],["A4研究ブリーフ", "1枚のPDFで配布する"],["60秒の研究要約動画", "時間に沿って要点を伝える"]].map(([t,d],i)=><Focus key={t} active={i<=step}><div className="media-output"><h2>{t}</h2><p>{d}</p></div></Focus>)}</div>
+    </div><Note>次は公開サイトを開き、実際の表示・ダウンロード・再生を確かめます。</Note>
+  </Slide>;
 }
 
-export function SlidesOutput({ step }: SceneProps) {
-  return (
-    <Slide
-      title="ブラウザスライドとPPTXは、出力方法を分ける"
-      lead="同じ原稿と配色から、それぞれの表示形式に合う要素を生成します。"
-    >
-      <div className="output-compare">
-        <div>
-          <span className="eyebrow">ブラウザで表示</span>
-          <div className="mini-slide">
-            <span>学生向けイベント</span>
-            <h2>Web制作を学ぶ</h2>
-            <div className="mini-slide-rule" />
-            <p>講義・設計・制作実習</p>
-          </div>
-          <h2>React + CSS + Motion</h2>
-          <p>
-            16:9の画面に、文章・図解・段階表示を構成する。この講義資料も同じ仕組み。
-          </p>
-        </div>
-        <Focus active={step >= 1}>
-          <span className="eyebrow">PowerPointで編集</span>
-          <div className="mini-pptx">
-            <div className="pptx-selection">
-              <span>Web制作を学ぶ</span>
-              <i />
-              <i />
-              <i />
-              <i />
-            </div>
-            <div className="pptx-shape">図形</div>
-            <p>編集可能なテキスト・図形を生成</p>
-          </div>
-          <h2>PptxGenJS</h2>
-          <p>
-            テキストや図形など、PowerPointの要素を生成する。画像化した箇所は文字や図形として編集できない。
-          </p>
-        </Focus>
-      </div>
-      <Note>
-        ブラウザ画面の自動変換ではありません。原稿・設定を共有し、PPTX用の配置処理を別に用意します。
-      </Note>
-    </Slide>
-  );
+export function Gallery({ step }: SceneProps) {
+  return <Slide title="作例を見る：Web・PPTX・PDF・動画を開く" lead="ここで講義を止め、公開サイトに移動します。同じ内容が媒体ごとにどう変わるかを比べましょう。">
+    <a className="visit-banner" href={guide} target="_blank" rel="noreferrer"><b>公開サイトを開く ↗</b><span>student-ai-guide.dev.kupac.org</span></a>
+    <div className="gallery-grid">{[
+      ["Webサイト", "要点・図表・開閉やコピー操作を確認", guide, "website"],
+      ["PowerPoint", "ダウンロードして文字・図形の編集を確認", `${guide}/downloads/ai-guide.pptx`, "slides"],
+      ["A4研究ブリーフ", "PDFを開き、1枚への情報整理を見る", `${guide}/downloads/ai-guide.pdf`, "flyer"],
+      ["60秒の動画", "サイト末尾で再生し、説明の順序を見る", `${guide}/#sources`, "video"],
+    ].map(([t,d,url,img],i)=><Focus key={t} active={i<=step}><a className="gallery-card" href={url} target="_blank" rel="noreferrer"><img src={`/examples/${img}.png`} alt={`${t}の作例プレビュー`}/><h2>{t} ↗</h2><p>{d}</p></a></Focus>)}</div>
+    <Note>サイト末尾の「手元で使う」に各成果物があります。情報量・図の配置・操作・時間の違いを一つずつ挙げてください。</Note>
+  </Slide>;
 }
 
-export function Flyer({ step }: SceneProps) {
-  return (
-    <Slide
-      title="印刷物と画像は、出力サイズを先に決める"
-      lead="A4の紙面とSNS画像では、縦横比・文字の大きさ・読まれ方が異なります。"
-    >
-      <div className="flyer-layout">
-        <div className="flyer-paper">
-          <span>説明用の架空イベント</span>
-          <h2>
-            学生向け
-            <br />
-            AIイベント
-          </h2>
-          <div className="flyer-rule" />
-          <h3>Web制作の基本を学ぶ</h3>
-          <p>
-            講義で仕組みを理解し、
-            <br />
-            設計と制作に取り組みます。
-          </p>
-          <div className="flyer-meta">対象者・プログラム・申込方法</div>
-          <div className="flyer-caption">A4：210 × 297 mm</div>
-        </div>
-        <div className="flyer-explain">
-          <Code label="出力までの流れ">
-            {
-              "React + CSSで紙面を構成\n           ↓\nブラウザでフォントと画像を読み込む\n           ↓\nPlaywrightでPDF / PNGを生成"
-            }
-          </Code>
-          <Reveal show={step >= 1}>
-            <div className="two-columns compact">
-              <Card title="PDFで確認">
-                改ページ・余白・文字切れ・画像解像度を確認。印刷用途では仕上がりも確かめる。
-              </Card>
-              <Card title="PNGで確認">
-                画像の幅と高さを指定。小さく表示しても主要な文字が読めるかを確認。
-              </Card>
-            </div>
-          </Reveal>
-        </div>
-      </div>
-      <Note>
-        フォントと画像の読み込みが終わってから出力し、生成されたファイルを開いて確認します。
-      </Note>
-    </Slide>
-  );
+export function Implementation({ step }: SceneProps) {
+  return <Slide title="作例の実装を、サンプルレポジトリで確認する" lead="完成物とソースを対応させます。講師はリンク先のファイルを開き、原稿・画面・出力のつながりを示します。">
+    <a className="repo-banner" href={repo} target="_blank" rel="noreferrer">GitHub ↗　KU-PAC / OAISC2026_02_ws</a>
+    <div className="source-map">{[
+      ["共通の原稿・色", "sample/shared/research.ts", "データや出典、図表の元情報"],
+      ["Webサイト", "sample/website/src/main.tsx", "画面の構造と動的な操作"],
+      ["PowerPoint", "sample/slide/src/generate.ts", "PPTXの文字・図形・グラフを生成"],
+      ["A4研究ブリーフ", "sample/flyer/src/main.tsx", "紙面を構成し、PDF・PNGへ出力"],
+      ["60秒の動画", "sample/video/src/Video.tsx", "フレームに合わせて表示を変える"],
+    ].map(([t,path,d],i)=><Focus active={i<=step || step>=2} key={t}><a href={`${repo}/blob/main/${path}`} target="_blank" rel="noreferrer"><b>{t}</b><code>{path}</code><span>{d} ↗</span></a></Focus>)}</div>
+    <Note>共通の配色はsample/shared/tokens.ts、図表はfigures.tsx。実行・出力コマンドはsample/README.mdで確認できます。</Note>
+  </Slide>;
 }
 
-export function Video({ step }: SceneProps) {
-  return (
-    <Slide
-      title="動画は、時刻に対応する画面を作る"
-      lead="Remotionでは、フレーム番号に応じてReactの表示を変え、動画に書き出せます。"
-    >
-      <div className="video-layout">
-        <div className="video-frame">
-          <span className="video-example">説明用の15秒動画</span>
-          <motion.div
-            key={step}
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-          >
-            <span className="eyebrow">
-              {["導入", "内容の紹介", "次の行動"][step]}
-            </span>
-            <h2>
-              {["Web制作を学ぶ", "講義・設計・制作", "開催概要を確認"][step]}
-            </h2>
-            <p>
-              {
-                [
-                  "学生向けAIイベント",
-                  "自分のサイトを、実際に作る",
-                  "対象者・プログラム・申込方法",
-                ][step]
-              }
-            </p>
-          </motion.div>
-          <span className="video-time">
-            {["00:00", "00:05", "00:10"][step]} / 00:15
-          </span>
-        </div>
-        <div className="video-notes">
-          <h2>時間を設計する</h2>
-          <p>
-            フレーム番号から、文字の位置や透明度を決める。視聴者が読める表示時間を取る。
-          </p>
-          <div className="formula">
-            <b>30 fps × 15 秒</b>
-            <span>450フレーム</span>
-          </div>
-          <p className="caption">
-            説明用の計算例。実際のfpsと長さは制作時に決めます。
-          </p>
-        </div>
-      </div>
-      <div className="timeline">
-        {["導入 0–5秒", "内容 5–10秒", "行動 10–15秒"].map((t, i) => (
-          <div className={i === step ? "active" : ""} key={t}>
-            <span>{t}</span>
-            <motion.div animate={{ scaleX: i <= step ? 1 : 0 }} />
-          </div>
-        ))}
-      </div>
-      <Note>
-        スライドは発表者の操作、動画は時間が表示を進めます。音源・フォントの利用条件も確認します。
-      </Note>
-    </Slide>
-  );
+export function ProductionChoices({ step }: SceneProps) {
+  return <Slide title="実践では、制作物に合わせて道具を選ぶ" lead="今回はCodexでコードを編集します。WebサイトやPPTXは、ブラウザのChatGPTから制作する方法もあります。">
+    <div className="three-columns choice-columns">{[
+      ["今回の実習", "VS Code + Codex", "手元のリポジトリを読み、ファイルを編集・実行する。", "コード・設計書・履歴を持ち、仕組みを確かめながら改修したいとき。"],
+      ["Webサイト", "ChatGPT Sites", "会話でサイトを作り、プレビューで修正し、公開・共有へ進める。", "目的や資料を渡して、Webサイトを形にしたいとき。"],
+      ["発表資料", "ブラウザ版ChatGPT", "原稿と要件を渡し、編集可能なPPTXの作成を依頼できる。", "資料制作にはWorkモードを推奨。生成ファイルを開いて確認する。"],
+    ].map(([tag,t,d,when],i)=><Focus key={t} active={i<=step}><Card tag={tag} title={t}><p>{d}</p><div className="choice-purpose">{when}</div></Card></Focus>)}</div>
+    <div className="work-mode"><b>Workモードとは</b><p>回答に加え、資料やツールを使って、確認できる成果物まで作業を進めるモードです。</p></div>
+    <Note>どの道具でも、目的・原稿・デザイン・完成条件を伝え、出力を自分で評価する進め方は共通です。</Note>
+  </Slide>;
+}
+
+export function BrowserExamples({ step }: SceneProps) {
+  return <Slide title="ブラウザ版ChatGPTで作った作例も見てみる" lead="同じ研究テーマのWebサイトとPPTXを開き、コードから制作した作例との構成・図解・操作の違いを比べます。">
+    <div className="two-columns browser-examples"><div><a className="example-link" href={siteExample} target="_blank" rel="noreferrer"><span className="eyebrow">ChatGPT Sites</span><h2>研究レビューのWebサイト ↗</h2><p>student-ai-learning-review-jp.<br/>belovedmonk6.chatgpt.site</p></a><Code label="制作の依頼例" layoutId="sites-prompt">{'添付の原稿とdesign.mdをもとに、\n学生向けの研究レビューサイトを作って。\n図表と、補足を開閉する操作を入れて。'}</Code></div>
+    <Focus active={step>=1}><a className="example-link" href={pptxExample} target="_blank" rel="noreferrer"><span className="eyebrow">ブラウザ版ChatGPT / PPTX</span><h2>研究レビューの発表資料 ↗</h2><p>本編5枚＋参考文献1枚。<br/>普及・検証知識・学習効果・実践を図解。</p></a><Code label="Workモードでの依頼例" layoutId="pptx-prompt">{'添付の原稿とdesign.mdをもとに、\n本編5枚＋文献1枚のPPTXを作って。\n文字や図形を編集できる形式で出力して。'}</Code></Focus></div>
+    <Note>リンク先をブラウザで開いて実演します。閲覧にログインが必要な場合は講師の画面で共有し、続いて制作実習へ進みます。</Note>
+  </Slide>;
 }

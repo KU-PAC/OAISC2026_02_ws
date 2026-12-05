@@ -1,0 +1,49 @@
+{
+  "name": "student-ai-guide-samples",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "workspaces": [
+    "shared",
+    "website",
+    "slide",
+    "flyer",
+    "video"
+  ],
+  "scripts": {
+    "dev": "vite --config website/vite.config.ts --open",
+    "dev:flyer": "npm run dev -w @ai-guide/flyer",
+    "dev:video": "npm run dev -w @ai-guide/video",
+    "check": "tsc --noEmit",
+    "build": "npm run check && npm run build -w @ai-guide/website && npm run build -w @ai-guide/flyer",
+    "export:slide": "npm run export -w @ai-guide/slide",
+    "export:flyer": "npm run export -w @ai-guide/flyer",
+    "export:video": "npm run export -w @ai-guide/video",
+    "export": "npm run check && npm run export:slide && npm run export:flyer && npm run export:video && npm run sync:downloads && npm run build -w @ai-guide/website",
+    "sync:downloads": "node --import tsx scripts/sync-downloads.ts",
+    "test": "node --import tsx scripts/verify.ts"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@fontsource/noto-sans-jp": "5.2.8"
+  },
+  "overrides": {
+    "ws": "8.23.1",
+    "image-size": "2.3.0",
+    "esbuild": "0.28.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "5.1.1",
+    "playwright": "1.65.2",
+    "tsx": "4.21.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  }
+}

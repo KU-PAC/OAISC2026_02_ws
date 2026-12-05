@@ -356,6 +356,60 @@ svg text {
   grid-template-columns: 1fr 1fr;
   gap: 56px;
 }
+.attendance .heading {
+  margin-bottom: 24px;
+}
+.attendance-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+.attendance-count-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 1320px;
+  margin: 0 auto;
+}
+.attendance-card {
+  text-align: center;
+  border-top: 2px solid var(--line);
+  padding-top: 14px;
+}
+.attendance-order {
+  display: block;
+  font-size: 23px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.attendance-card h2 {
+  font-size: 31px;
+}
+.attendance-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: fit-content;
+  margin: 8px auto 0;
+  text-decoration: none;
+}
+.attendance-qr {
+  width: 360px;
+  height: 360px;
+  background: #fff;
+}
+.attendance-action {
+  font-size: 27px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.attendance-link:hover .attendance-action {
+  text-decoration-thickness: 3px;
+}
+.attendance-url {
+  margin-top: 10px;
+  font-size: 23px;
+  color: var(--muted);
+}
 .three-columns {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1027,43 +1081,6 @@ svg text {
   font-size: 27px;
   line-height: 1.7;
 }
-.render-sources {
-  display: flex;
-  gap: 30px;
-  margin-top: -4px;
-}
-.render-sources > div {
-  flex: 1;
-  background: var(--pale);
-  display: flex;
-  align-items: center;
-  gap: 25px;
-  padding: 25px 30px;
-}
-.render-sources span {
-  font-size: 29px;
-  font-weight: 600;
-}
-.render-sources code {
-  font-size: 25px;
-}
-.render-sources small {
-  margin-left: auto;
-  font-size: 22px;
-  color: var(--muted);
-}
-.render-loop svg {
-  height: 65px;
-  fill: none;
-  stroke: var(--gold);
-  stroke-width: 2;
-  width: 100%;
-}
-.render-loop p {
-  text-align: center;
-  font-size: 26px;
-  color: var(--muted);
-}
 .local-comparison {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1116,57 +1133,6 @@ svg text {
 .local-comparison > div > p {
   font-size: 25px;
   color: var(--muted);
-}
-.devtools-layout {
-  display: grid;
-  grid-template-columns: 980px 1fr;
-  gap: 55px;
-}
-.devtools-page {
-  padding: 25px 35px;
-}
-.devtools-page h2 {
-  font-size: 32px;
-}
-.devtools-page p {
-  font-size: 22px;
-}
-.devtools-page > span {
-  display: block;
-  margin-top: 15px;
-  font-size: 20px;
-}
-.devtools {
-  background: #11253e;
-  color: #d6e3ee;
-  min-height: 304px;
-}
-.devtools-tabs {
-  display: flex;
-  background: #20354d;
-  font-size: 20px;
-  gap: 30px;
-  padding: 15px 27px;
-}
-.devtools-tabs .active {
-  color: #e4c78d;
-  text-decoration: underline;
-  text-underline-offset: 8px;
-}
-.devtools pre {
-  font-size: 22px;
-  line-height: 1.7;
-  padding: 22px 28px;
-}
-.devtools-explain {
-  padding-top: 12px;
-}
-.devtools-explain h2 {
-  font-size: 40px;
-  margin: 23px 0;
-}
-.devtools-explain p {
-  font-size: 28px;
 }
 /* Development */
 .stack-diagram {
@@ -2602,3 +2568,94 @@ svg text {
 .token-slide .support-text {
   margin-top: 18px;
 }
+/* Mechanisms, production examples, and the VS Code workshop. */
+.language-detail { align-items: start; }
+.language-detail .code-panel pre { font-size: 24px; line-height: 1.85; padding: 30px; }
+.html-tree { padding: 30px 38px; background: var(--pale); font-size: 29px; }
+.html-tree > div { margin: 24px 0 0 40px; border-left: 3px solid var(--gold); padding-left: 30px; }
+.html-tree span { display: inline-block; width: 125px; font-family: monospace; font-weight: bold; }
+.interactive-demo { padding: 30px 40px; min-height: 395px; }
+.interactive-demo h2 { font-size: 40px; margin-top: 15px; }
+.interactive-demo .event-detail { margin-top: 15px; padding-top: 14px; font-size: 24px; }
+.interactive-demo button { margin-top: 20px; }
+.action-chain { display: flex; gap: 18px; align-items: center; margin-top: 28px; font-size: 25px; }
+.action-chain span { background: var(--pale); padding: 13px; }
+.dom-diagram { width: 100%; height: 420px; color: var(--navy); }
+.dom-diagram text { text-anchor: middle; fill: var(--ink); font-size: 26px; }
+.dom-diagram .dom-title { font-size: 28px; font-weight: bold; }
+.dom-diagram .dom-page-title { font-size: 36px; font-weight: bold; }
+.dom-box rect { fill: var(--pale); stroke: var(--line); stroke-width: 2; }
+.dom-line { fill: none; stroke: var(--navy); stroke-width: 2.5; }
+.dom-feedback { stroke: var(--gold); }
+.dom-css rect { fill: #eaf3f0; }
+.dom-js { fill: #f5eee1; }
+.dom-box .dom-button { fill: #c9ae76; }
+.workflow-return { text-align: center; font-size: 28px; color: var(--muted); margin: 25px 0 30px; }
+.setup-diagram { display: flex; align-items: center; gap: 26px; margin-bottom: 28px; }
+.tool-box { padding: 26px 35px; background: var(--pale); width: 530px; border-top: 4px solid var(--gold); }
+.tool-box.wide { flex: 1; }
+.tool-box h2 { margin: 8px 0; }
+.diagram-arrow { font-size: 50px; width: 145px; text-align: center; }
+.diagram-arrow small { display: block; font-size: 24px; white-space: nowrap; }
+.tool-install { display: flex; gap: 28px; align-items: center; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; font-size: 24px; }
+.tool-captions .card { padding: 22px 28px; }
+.tool-captions .card h2 { font-size: 30px; }
+.tool-captions .card > div { font-size: 25px; }
+.framework-visual { gap: 90px; }
+.reusable-part { margin-top: 20px; background: var(--navy); color: white; padding: 30px; text-align: center; font-size: 32px; }
+.reusable-part span { display: block; font-size: 25px; margin-top: 10px; }
+.split-arrows { font-size: 34px; text-align: center; color: var(--gold); padding: 14px; }
+.reused-cards { display: flex; gap: 18px; }
+.reused-cards > div { flex: 1; background: var(--pale); padding: 30px 20px; text-align: center; font-size: 31px; }
+.reused-cards span { display: block; background: #c9ae76; font-size: 23px; padding: 12px; margin-top: 20px; }
+.ui-update { margin-top: 20px; text-align: center; }
+.ui-update > div { background: var(--pale); padding: 14px; font-size: 24px; }
+.ui-update b { display: block; font-size: 29px; margin-top: 5px; }
+.ui-update > span { font-size: 29px; color: var(--gold); }
+.dev-feedback { display: grid; grid-template-columns: 1fr 1fr; gap: 45px; margin-top: 30px; }
+.dev-feedback .browser-content { padding: 28px; }
+.dev-feedback p { font-size: 25px; }
+.build-details { margin-top: 40px; }
+.build-details pre { font-size: 23px; padding: 25px; }
+.visit-banner, .repo-banner { display: flex; justify-content: space-between; align-items: center; padding: 18px 28px; background: var(--navy); color: white; text-decoration: none; font-size: 27px; margin-bottom: 25px; }
+.gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.gallery-card { display: block; background: var(--pale); text-decoration: none; padding: 20px; height: 370px; }
+.gallery-card img { width: 100%; height: 190px; object-fit: contain; background: white; }
+.gallery-card h2 { font-size: 29px; margin: 16px 0 8px; }
+.gallery-card p { font-size: 24px; line-height: 1.65; }
+.source-map > div { border-bottom: 1px solid var(--line); }
+.source-map a { display: grid; grid-template-columns: 280px 670px 1fr; gap: 18px; text-decoration: none; align-items: center; padding: 22px 12px; font-size: 25px; }
+.source-map code { font-size: 24px; }
+.choice-columns .card { padding: 25px 30px; }
+.choice-columns .card h2 { font-size: 32px; }
+.choice-columns p { font-size: 26px; line-height: 1.75; }
+.choice-purpose { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 20px; font-size: 25px; line-height: 1.7; }
+.work-mode { display: flex; align-items: start; gap: 30px; margin-top: 30px; padding: 20px 25px; background: var(--pale); font-size: 27px; }
+.work-mode b { white-space: nowrap; padding-top: 5px; }
+.work-mode p { font-size: 26px; }
+.example-link { display: block; text-decoration: none; padding: 26px 30px; background: var(--pale); border-top: 4px solid var(--gold); margin-bottom: 24px; }
+.example-link h2 { margin: 10px 0; }
+.example-link p { font-size: 24px; }
+.browser-examples pre { font-size: 25px; padding: 25px 30px; }
+.practical-columns .code-panel pre { font-size: 23px; line-height: 1.85; padding: 28px; }
+.practical-columns .card { height: auto; }
+.practical-columns .small-callout p { font-size: 25px; }
+.vscode-map { display: grid; grid-template-columns: 405px 710px 1fr; border: 1px solid var(--line); height: 475px; }
+.vscode-map > div { padding: 25px; }
+.vscode-map > div > span { display: block; color: var(--muted); font-size: 23px; margin-bottom: 25px; }
+.vscode-files { background: var(--pale); border-right: 1px solid var(--line); }
+.vscode-files > b { display: block; font-size: 25px; margin-bottom: 25px; }
+.vscode-files > code { display: block; font-size: 23px; margin-top: 18px; }
+.vscode-editor h2 { font-size: 31px; }
+.vscode-editor p, .vscode-codex p { font-size: 25px; }
+.vscode-terminal { margin: 30px -25px -25px; padding: 25px; background: var(--navy); color: white; }
+.vscode-terminal b { display: block; font-size: 23px; margin-bottom: 16px; }
+.vscode-terminal code { display: block; font-size: 24px; margin-top: 10px; }
+.vscode-codex { border-left: 1px solid var(--line); }
+.vscode-codex h2 { margin-bottom: 12px; font-size: 31px; }
+.vscode-codex .small-callout { padding: 18px; margin-top: 18px; font-size: 24px; }
+.language-detail:has(.interactive-demo) > div > .support-text { font-size: 23px; margin-top: 12px; line-height: 1.65; }
+.event-demo.styled.interactive-demo { padding: 26px 40px; }
+.event-demo.styled.interactive-demo button { cursor: pointer; }
+.framework-visual .support-text { margin-top: 14px; line-height: 1.6; }
+.reused-cards > div { padding-top: 23px; padding-bottom: 23px; }

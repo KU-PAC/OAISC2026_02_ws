@@ -1,6 +1,8 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+const registry = await readFile(new URL("../src/scenes/index.ts", import.meta.url), "utf8");
+const sceneCount = [...registry.matchAll(/id: "/g)].length;
 const url = process.env.SLIDES_URL || "http://127.0.0.1:4173";
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_PATH || "/usr/bin/google-chrome",
@@ -89,7 +91,7 @@ try {
             });
           if (
             el.scrollWidth > el.clientWidth + 3 &&
-            ["H1", "H2", "PRE"].includes(el.tagName)
+            ["H1", "H2", "H3", "P", "PRE"].includes(el.tagName)
           )
             bad.push({
               text: el.textContent.slice(0, 65),
@@ -100,6 +102,13 @@ try {
         return bad;
       });
     if (overflow.length) issues.push({ state, overflow });
+    if (state.id === "browser-examples" && state.step === 1) {
+      assert.equal(await page.locator(".browser-examples .code-panel").count(), 2);
+      for (const panel of await page.locator(".browser-examples .code-panel").all()) {
+        assert.equal(await panel.evaluate(el => Number(getComputedStyle(el).opacity)), 1);
+        assert.equal((await panel.textContent()).includes(String.raw`\n`), false);
+      }
+    }
     const finalStep = await page
       .getByRole("button", { name: "次の段階へ" })
       .isDisabled();
@@ -127,13 +136,13 @@ try {
   await writeFile(
     new URL("../test-results/report.json", import.meta.url),
     JSON.stringify(
-      { sceneCount: 41, stateCount: states.length, errors, external, issues },
+      { sceneCount, stateCount: states.length, errors, external, issues },
       null,
       2,
     ),
   );
   const final = await pos();
-  assert.equal(final.scene, 40);
+  assert.equal(final.scene, sceneCount - 1);
   await page.keyboard.press("ArrowRight");
   assert.deepEqual(await pos(), final);
   // Reversing must restore each state, including every scene's last step.
@@ -226,26 +235,30 @@ try {
   animatedPage.on("pageerror", (error) => errors.push(error.message));
   await animatedPage.goto(url);
   await animatedPage.locator("h1").waitFor();
-  await animatedPage.evaluate(() => {
-    for (let i = 0; i < 37; i++) {
+  const javascriptStart = states.findIndex(s => s.id === "javascript" && s.step === 0);
+  await animatedPage.evaluate((count) => {
+    for (let i = 0; i < count; i++)
       window.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
-    }
-  });
+  }, javascriptStart);
   await animatedPage.waitForTimeout(650);
-  assert.equal(await animatedPage.locator(".presentation").getAttribute("data-scene"), "props");
+  assert.equal(await animatedPage.locator(".presentation").getAttribute("data-scene"), "javascript");
+  const detail = animatedPage.locator("#detail");
+  assert.equal(await detail.isVisible(), false);
+  await animatedPage.getByRole("button", { name: "詳細を見る", exact: true }).click();
+  assert.equal(await detail.isVisible(), true);
+  assert.equal(await animatedPage.getByRole("button", { name: "詳細を閉じる" }).getAttribute("aria-expanded"), "true");
+  await animatedPage.getByRole("button", { name: "詳細を閉じる", exact: true }).click();
+  assert.equal(await detail.isVisible(), false);
   await animatedPage.keyboard.press("ArrowRight");
   await animatedPage.waitForTimeout(650);
-  assert.equal(await animatedPage.locator(".presentation").getAttribute("data-scene"), "state");
+  assert.equal(await detail.isVisible(), true);
   await animatedPage.keyboard.press("ArrowRight");
   await animatedPage.waitForTimeout(650);
-  assert.ok((await animatedPage.locator(".state-menu").boundingBox()).height > 79);
-  await animatedPage.screenshot({ path: new URL("../test-results/state-open.png", import.meta.url).pathname });
+  assert.equal(await detail.isVisible(), false);
   await animatedPage.keyboard.press("ArrowLeft");
   await animatedPage.waitForTimeout(650);
-  assert.ok((await animatedPage.locator(".state-menu").boundingBox()).height < 1);
-  await animatedPage.keyboard.press("ArrowLeft");
-  await animatedPage.waitForTimeout(650);
-  assert.equal(await animatedPage.locator(".presentation").getAttribute("data-scene"), "props");
+  assert.equal(await detail.isVisible(), true);
+  await animatedPage.screenshot({ path: new URL("../test-results/javascript-open.png", import.meta.url).pathname });
   await animatedPage.getByRole("button", { name: "全画面表示を切り替え" }).click();
   await animatedPage.waitForFunction(() => Boolean(document.fullscreenElement));
   await animatedPage.evaluate(() => document.exitFullscreen());
@@ -255,7 +268,7 @@ try {
   await writeFile(
     new URL("../test-results/report.json", import.meta.url),
     JSON.stringify(
-      { sceneCount: 41, stateCount: states.length, errors, external, issues },
+      { sceneCount, stateCount: states.length, errors, external, issues },
       null,
       2,
     ),
@@ -263,7 +276,7 @@ try {
   console.log(
     JSON.stringify(
       {
-        sceneCount: 41,
+        sceneCount,
         stateCount: states.length,
         errors,
         external,

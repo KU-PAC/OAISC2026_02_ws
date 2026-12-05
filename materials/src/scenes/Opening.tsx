@@ -120,7 +120,7 @@ export function Goals({ step }: SceneProps) {
         </div>
       </div>
       <Note>
-        初めて参加する方も対象です。初期化済みの制作環境から始めます。
+        初めて参加する方も対象です。サンプルのクローンから、操作を一つずつ確認します。
       </Note>
     </Slide>
   );
@@ -129,10 +129,10 @@ export function Goals({ step }: SceneProps) {
 export function Roadmap({ step }: SceneProps) {
   const parts = [
     ["Webの仕組み", "通信・描画・3つの言語", 12],
-    ["開発環境", "React・Vite・Node.js", 13],
+    ["開発の流れ", "準備・実装・確認・ビルド", 13],
     ["設計とデザイン", "design.md・情報設計", 15],
-    ["他媒体への応用", "スライド・チラシ・動画", 8],
-    ["制作実習", "設計・実装・改善", 32],
+    ["作例と制作方法", "4媒体・ChatGPT Sites・PPTX", 8],
+    ["制作実習", "クローン・設計・実装・改善", 32],
   ] as const;
   return (
     <Slide
