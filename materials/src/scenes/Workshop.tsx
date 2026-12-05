@@ -14,7 +14,7 @@ export function HandsOn({ step }: SceneProps) {
   return (
     <Slide
       title="自分のWebサイトを、設計から改善まで作る"
-      lead="初期化済みの環境を使い、1ページのサイトをローカルで動かすことを基本にします。"
+      lead="サンプルレポジトリをクローンし、VS Codeで開いて、Web作例を自分のテーマに改修します。"
       className="hands-on"
     >
       <Flow
@@ -22,7 +22,7 @@ export function HandsOn({ step }: SceneProps) {
         items={[
           {
             title: "準備・設計",
-            detail: "テーマを決め、素材とdesign.mdを用意",
+            detail: "クローン・起動確認・テーマと設計書の準備",
           },
           { title: "実装", detail: "設計を参照してCodexに制作を依頼" },
           { title: "確認・改善", detail: "画面を評価し、少なくとも1回修正" },
@@ -51,79 +51,43 @@ export function HandsOn({ step }: SceneProps) {
   );
 }
 
+export function Clone({ step }: SceneProps) {
+  return <Slide title="実習①：サンプルレポジトリをクローンする" lead="Git・Node.js 22.12以上・VS Code・Codex拡張機能を準備済みとして、自分のPCに作業用コピーを作ります。">
+    <div className="two-columns practical-columns"><div><Code label="ターミナル：保存したい親フォルダで実行">{'git clone https://github.com/KU-PAC/OAISC2026_02_ws.git\ncd OAISC2026_02_ws\ncode .'}</Code><p className="support-text">code . は「現在のフォルダをVS Codeで開く」。すでにクローン済みなら、そのフォルダを開きます。</p></div><div><Card title="VS Codeの画面から操作する場合"><p>「表示」→「コマンドパレット」→「Git: クローン」。URLを貼り付け、保存先を選び、「開く」を押します。</p></Card><Focus active={step>=1}><div className="small-callout">codeコマンドが使えない場合は、「ファイル」→「フォルダーを開く」でOAISC2026_02_wsを選びます。</div></Focus></div></div>
+    <Note>以後は、このリポジトリのルートをVS Codeで開いている前提です。materials/は講義資料、sample/が制作対象です。</Note>
+  </Slide>;
+}
+
+export function CodexSetup({ step }: SceneProps) {
+  return <Slide title="実習②：VS Codeのファイル・ターミナル・Codexを開く" lead="作業する場所と、AIに依頼する場所を揃えます。コマンドはVS Codeの統合ターミナルで実行します。">
+    <div className="vscode-map"><div className="vscode-files"><span>エクスプローラー</span><b>OAISC2026_02_ws</b><code>design.md</code><code>sample/README.md</code><code>sample/website/</code><code>　design.md</code><code>　src/main.tsx</code></div><div className="vscode-editor"><span>エディター：ファイルをクリックして読む</span><h2>sample/README.md</h2><p>起動・出力・編集方法を確認</p><div className="vscode-terminal"><b>ターミナル → 新しいターミナル</b><code>node -v</code><code>npm -v</code><code>git --version</code></div></div><div className="vscode-codex"><span>Codexパネル</span><h2>Codexを開く</h2><p>サイドバーのCodexアイコンを選択し、案内に従ってサインイン。</p><Focus active={step>=1}><div className="small-callout">「このワークスペースのsample/README.mdを読み、構成を説明して」と送って参照を確認。</div></Focus></div></div>
+    <Note>Codexが見つからなければ、拡張機能でOpenAIのCodexを確認。会場の設定・権限の案内に従って作業します。</Note>
+  </Slide>;
+}
+
 export function Start({ step }: SceneProps) {
-  return (
-    <Slide
-      title="まず、制作環境とテーマを確認する"
-      lead="自由なテーマでも、誰に何を伝えるかを一文で説明できる範囲から始めます。"
-    >
-      <div className="two-columns">
-        <div className="start-environment">
-          <span className="eyebrow">環境を確認</span>
-          <h2>配布フォルダをVS Codeで開く</h2>
-          <CheckList
-            items={[
-              "READMEの手順と実行場所を確認",
-              "Codexが利用できるか確認",
-              "ターミナルで開発サーバーを起動",
-            ]}
-          />
-          <Code label="配布プロジェクト内で実行">
-            {
-              "npm run dev\n# 表示されたLocalのURLをブラウザで開く\n# 起動中のターミナルは閉じない"
-            }
-          </Code>
-        </div>
-        <Focus active={step >= 1}>
-          <div className="theme-sheet">
-            <span className="eyebrow">テーマを決める</span>
-            <h2>誰に、何を伝えるか</h2>
-            <div>
-              <span>制作テーマの例</span>
-              <p>
-                学生団体の紹介 / 研究の紹介 /<br />
-                イベント案内 / ポートフォリオ
-              </p>
-            </div>
-            <div>
-              <span>一文で表す</span>
-              <p>
-                「新入生が活動内容を理解し、
-                <br />
-                見学方法を確認できるサイト」
-              </p>
-            </div>
-            <div>
-              <span>最初の範囲</span>
-              <p>必要な情報を絞り、1ページにまとめる。</p>
-            </div>
-          </div>
-        </Focus>
-      </div>
-      <Note>
-        依存関係は事前準備で導入します。未導入の場合はREADMEに従い、ロックファイルがあればnpm
-        ciを使います。
-      </Note>
-    </Slide>
-  );
+  return <Slide title="実習③：依存関係を導入し、Web作例を起動する" lead="新しいターミナルはリポジトリのルートから始まります。sample/に移動してから実行してください。">
+    <div className="two-columns practical-columns"><div><Code label="VS CodeのターミナルA：初回起動">{'cd sample\nnpm ci\nnpm run dev\n\n# Local: http://127.0.0.1:4173/\n# このターミナルは起動したままにする'}</Code><p className="support-text">ターミナルのLocal欄のURLをCtrl+クリック（MacはCmd+クリック）、またはブラウザへ貼り付けます。</p></div><div><Card title="起動できたら、制作テーマを決める"><p>学生団体紹介・研究紹介・イベント案内・ポートフォリオなど、1ページに収まる内容にします。</p></Card><Focus active={step>=1}><div className="small-callout"><b>今回編集する場所</b><p>sample/website/design.md<br/>sample/website/src/main.tsx<br/>sample/website/src/style.css</p></div></Focus></div></div>
+    <Note>Ctrl+Cでサーバーを停止できます。4173が使用中なら既存のサーバーを確認。同じものを二重起動しないようにします。</Note>
+  </Slide>;
 }
 
 export function DesignPrompt({ step }: SceneProps) {
   return (
     <Slide
       title="設計の依頼：質問と資料から、要件を整理する"
-      lead="最初に目的と素材を伝え、AIがまとめた設計書を自分で確認します。"
+      lead="VS CodeのCodexパネルに次の指示を送り、生成された設計書をエディターで開いて読みます。"
     >
       <div className="prompt-layout">
         <div className="prompt">
           <div className="prompt-label">Codexへの指示例：設計</div>
           <p>
-            新入生に学生団体の活動を紹介する、
+            sample/website/を改修し、新入生に活動を紹介する、
             <br />
             1ページのWebサイトを作りたいです。
           </p>
           <p>
-            <strong>references/ と public/assets/ を確認し、</strong>
+            <strong>ルートのdesign.mdとsample/website/を確認し、</strong>
             <br />
             目的、対象者、掲載情報、デザイン、動作、完成条件を
             <br />
@@ -132,7 +96,7 @@ export function DesignPrompt({ step }: SceneProps) {
           <p>
             未定の情報は確認事項として残し、
             <br />
-            design.mdにまとめてください。
+            sample/website/design.mdにまとめてください。
             <br />
             <strong>この段階では実装を始めないでください。</strong>
           </p>
@@ -168,20 +132,20 @@ export function ImplementationPrompt({ step }: SceneProps) {
   return (
     <Slide
       title="実装の依頼：参照先・範囲・検証を指定する"
-      lead="設計書の内容を確定したら、使用する環境と確認してほしいことを渡します。"
+      lead="設計書を確認したら、同じCodex会話で実装を依頼します。変更されたファイルはVS Codeで確認します。"
     >
       <div className="prompt-layout">
         <div className="prompt">
           <div className="prompt-label">Codexへの指示例：実装</div>
           <p>
-            <strong>design.mdとAGENTS.mdを確認し、</strong>
+            <strong>ルートとsample/website/のdesign.mdを確認し、</strong>
             <br />
             定義された要件に従って実装してください。
           </p>
           <p>
             既存のReact + Vite環境を使い、
             <br />
-            references/ と public/assets/ の資料・素材を参照し、
+            sample/website/内を改修し、必要な素材を同梱して、
             <br />
             PCとスマートフォンの両方で閲覧できるようにしてください。
           </p>
@@ -220,7 +184,7 @@ export function Review({ step }: SceneProps) {
   return (
     <Slide
       title="成果物を、目的・表示・操作の3つで確認する"
-      lead="design.mdを開き、完成条件とブラウザの実際の状態を照合します。"
+      lead="sample/website/design.mdを開き、ブラウザで読み・クリック・Tab操作・ウィンドウ幅の変更を試します。"
     >
       <div className="three-columns review-columns">
         {[
@@ -277,7 +241,7 @@ export function ImprovementPrompt({ step }: SceneProps) {
         <div className="prompt">
           <div className="prompt-label">Codexへの指示例：改善</div>
           <p>
-            幅390pxで見ると、開催概要の文章と画像が重なり、
+            ブラウザを狭くすると、開催概要の文章と画像が重なり、
             <br />
             本文の右側が読めなくなっています。
           </p>
@@ -289,7 +253,7 @@ export function ImprovementPrompt({ step }: SceneProps) {
           <p>
             ネイビーを基調にした配色は維持し、
             <br />
-            変更したレイアウト要件をdesign.mdにも反映してください。
+            変更した要件をsample/website/design.mdにも反映してください。
             <br />
             <strong>
               修正後は同じ画面幅で確認し、ビルド結果を説明してください。
@@ -301,7 +265,7 @@ export function ImprovementPrompt({ step }: SceneProps) {
           <div className="improvement-points">
             <div>
               <span>観察</span>
-              <p>幅390px、開催概要で文章が重なる</p>
+              <p>狭いウィンドウ、開催概要で文章が重なる</p>
             </div>
             <div>
               <span>期待</span>
@@ -340,12 +304,12 @@ export function Troubleshooting({ step }: SceneProps) {
           ],
           [
             "画面が崩れる",
-            "どの画面幅・操作で起きるか。再現するか。",
+            "どのウィンドウ幅・操作で起きるか。再現するか。",
             "問題の箇所・画面幅・期待する表示",
           ],
           [
             "エラーで止まる",
-            "ターミナルとConsoleのエラー本文を読む。",
+            "ターミナルのエラー本文を読み、直前の操作を確認する。",
             "最初のエラー本文・発生直前の変更・再現手順",
           ],
         ].map(([a, b, c], i) => (
@@ -369,13 +333,13 @@ export function Save({ step }: SceneProps) {
   return (
     <Slide
       title="最終確認を行い、変更内容を保存する"
-      lead="動いている画面に加え、ビルド結果と設計書・ファイルの差分を確かめます。"
+      lead="devをCtrl+Cで停止。ルートフォルダを右クリックし、「統合ターミナルで開く」を選びます。"
     >
       <div className="two-columns">
         <div>
           <Code label="完成状態を確認するコマンド例">
             {
-              "npm run build\n# 配信用のファイルを生成\n\nnpm run preview\n# 表示されたURLでビルド結果を確認\n\ngit diff\n# 変更内容を確認"
+              "# ターミナルB：リポジトリのルートから\nnpm --prefix sample run build\nnpm --prefix sample run preview -w @ai-guide/website\n# LocalのURLで確認したらCtrl+C\ngit status --short\ngit diff -- sample/website/"
             }
           </Code>
           <p className="support-text">
@@ -400,7 +364,7 @@ export function Save({ step }: SceneProps) {
               ]}
             />
             <div className="small-callout">
-              Gitを使う場合は、変更を確認してからコミットします。外部への公開は今回の範囲に含めません。
+              VS Codeで「ファイル」→「すべて保存」。ソース管理の変更一覧で差分を確認し、必要ならコミットします。
             </div>
           </Reveal>
         </div>
@@ -459,21 +423,21 @@ export function References() {
             "MDN Web Docs：Webの学習",
             "https://developer.mozilla.org/ja/docs/Learn_web_development",
           ],
-          ["React", "コンポーネント・Props・State", "https://react.dev/learn"],
+          ["React", "部品と状態から画面を作る", "https://react.dev/learn"],
           [
             "Vite / Node.js",
             "開発環境とJavaScript実行環境",
             "https://vite.dev/guide/",
           ],
           [
-            "Motion",
-            "Reactでのアニメーション",
-            "https://motion.dev/docs/react",
+            "ChatGPT Sites",
+            "会話からWebサイトを制作・公開",
+            "https://learn.chatgpt.com/docs/sites",
           ],
           [
-            "出力への応用",
-            "PptxGenJS / Playwright / Remotion",
-            "https://www.remotion.dev/docs/",
+            "ChatGPT Work",
+            "資料・ツールを使い、成果物まで作業を進める",
+            "https://learn.chatgpt.com/docs/get-started-with-work",
           ],
         ].map(([t, d, url]) => (
           <a key={t} href={url} target="_blank" rel="noreferrer">

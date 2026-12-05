@@ -1,3 +1,24 @@
+# 講義資料の更新・公開（2026年12月5日 12:41 JST）
+
+公開URL：https://web-design-workshop.dev.kupac.org/
+
+45ページ・123段階に再構成しました。3技術の個別説明、JavaScriptの実操作、DOM・描画の図解、開発ワークフロー、4媒体とChatGPTの作例、クローンからのVS Code実習を追加し、開発者ツールと旧媒体別出力の講義を削除しました。
+
+- ビルド、ナビゲーションのテスト、全ページ・段階の往復と連続キー入力に成功。
+- 全123段階でブラウザエラー・外部通信・はみ出しなし。画面サイズ変更とJavaScriptの開閉操作も成功。
+- `deploy.mjs --execute --site=materials`で既存配信先を更新し、CloudFront無効化の完了を確認。
+- `verify.mjs --site=materials`で全8ファイルのSHA-256・MIME・キャッシュ指定、HTTPS、トップ、存在しない資源の応答を確認。
+- 公開URLの実ブラウザで45ページ、JavaScriptの開閉、左右の依頼例表示を再確認。ブラウザエラーなし。
+- 公開作例サイトをブラウザで訪問し、Web表示とPDF・PPTX・MP4の200応答を確認。
+
+公開確認ログと画像は`.build/materials-publication.json`、`.build/materials-live-*.png`、全段階の結果は`../test-results/report.json`に保存しています。
+
+指定のKU-PAC/OAISC2026_02_wsの公開mainには`sample/`と共通`design.md`がなく、追加の可否をユーザーに確認中です。追加用の別クローンは`/tmp/workshop-public-repo`、ローカルブランチは`workshop/update-lesson-and-samples`、準備済みコミットは`fce1359`。新規導入とビルドは成功しています。GitHubへのpushは未実施です。
+
+ChatGPT Sitesの提供作例は外部取得で401。PPTXの本文は接続済みDriveで確認し、両方を講義中に開くリンクとして掲載しています。
+
+---
+
 # 最新の公開状態
 
 確認日：2026年12月5日（Asia/Tokyo）。既存AWS構成へ研究レビュー版のサンプルを公開しました。
