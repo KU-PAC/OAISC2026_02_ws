@@ -1,10 +1,10 @@
 # 講義スライドとサンプルサイトのAWS公開
 
-`ref/infra` のS3・CloudFront・Route 53構成を参考に、2サイトをそれぞれ独立したオリジンと配信先で公開します。現在の到達点は **Terraform初期化前** です。`terraform init`・`plan`・`apply`、S3へのアップロード、CloudFront無効化、DNS変更は実行していません。
+`ref/infra` のS3・CloudFront・Route 53構成を参考に、2サイトをそれぞれ独立したオリジンと配信先で公開します。既存のS3・CloudFront・Route 53構成を利用して静的ファイルを更新できます。2026年12月5日に研究レビュー版のサンプルを公開・検証しました。最新結果は [READINESS.md](READINESS.md) を参照してください。
 
 ## 公開対象とパラメータ
 
-| 対象 | ビルド元 | 公開予定URL | S3バケット |
+| 対象 | ビルド元 | 公開URL | S3バケット |
 | --- | --- | --- | --- |
 | 講義スライド | `materials/` → `materials/dist/` | https://web-design-workshop.dev.kupac.org | `oai-sc-2026-02-materials-366950153268` |
 | Webサイトの作例 | `sample/website/` → `sample/website/dist/` | https://student-ai-guide.dev.kupac.org | `oai-sc-2026-02-sample-366950153268` |
@@ -28,7 +28,7 @@
 
 ## Terraform stateの分離
 
-既存のstateバケット `terraform-state-bucket-366950153268-ap-northeast-1-an` を使い、キーは新規の `webpage/oai-sc-2026-02/terraform.tfstate` とします。参照元の `webpage/signal-arcade/terraform.tfstate` とは別です。S3ロックファイルと暗号化を有効にします。
+既存のstateバケット `terraform-state-bucket-366950153268-ap-northeast-1-an` を使い、キーはワークショップ専用の `webpage/oai-sc-2026-02/terraform.tfstate` とします。参照元の `webpage/signal-arcade/terraform.tfstate` とは別です。S3ロックファイルと暗号化を有効にします。
 
 参照元からコピーしたのは `.terraform.lock.hcl` のみです。AWSプロバイダーは参照元と同じ6.73.0で固定されています。`.terraform/`、state、保存済みplanはコピーしていません。stateバケット自体や既存のゲーム用リソースは管理・変更しません。
 
@@ -94,9 +94,9 @@ node materials/infra/preflight.mjs
 
 `dev.kupac.org` が別ゾーンに委任されている場合は `dns_zone_name` を権威のある子ゾーンへ変更してください。既存レコード・CloudFront Aliasを取り込む必要がある場合は、所有を確認してからimport方針を決めます。
 
-## この先の公開手順（今回は未実行）
+## 初回のインフラ構築手順
 
-認証・既存リソースと設定の確認後に、ユーザーが進めるための手順です。準備・公開スクリプトにはTerraformの初期化やapplyを組み込んでいません。
+以下は初回構築用です。既存サイトの内容更新には次節の手順を使ってください。準備・公開スクリプトはTerraformの初期化やapplyを呼び出しません。
 
 ```sh
 terraform -chdir=materials/infra init
@@ -133,3 +133,17 @@ node materials/infra/verify.mjs
 | `tests/` | 初期化せずに実行できる設定・静的サイトの検証 |
 
 `terraform fmt` によるHCLの構文・整形確認は初期化前に実施できます。プロバイダーのスキーマに基づく `terraform validate` と、AWSの実状態に基づく `plan` はinit後に実行してください。
+
+## 既存サンプルサイトの内容更新
+
+公開先は https://student-ai-guide.dev.kupac.org です。PDF・PPTX・MP4を再生成した場合は、先に `sample/` で `npm run sync:downloads` を行います。
+
+```sh
+node materials/infra/prepare.mjs
+node materials/infra/tests/sites.mjs
+node materials/infra/deploy.mjs --dry-run --site=sample
+node materials/infra/deploy.mjs --execute --site=sample
+node materials/infra/verify.mjs --site=sample
+```
+
+`--site=sample` はサンプル、`--site=materials` は講義を選択します。省略時は2サイトが対象です。アップロード後にCloudFront無効化の完了を待ち、公開ファイルのSHA-256・MIME・キャッシュ・HTTPSを検証します。

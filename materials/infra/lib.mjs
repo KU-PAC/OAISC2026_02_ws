@@ -10,6 +10,16 @@ export const infraRoot = fileURLToPath(new URL('./', import.meta.url));
 export const repoRoot = fileURLToPath(new URL('../../', import.meta.url));
 export const buildRoot = path.join(infraRoot, '.build');
 export const siteIds = ['materials', 'sample'];
+export function selectSites(args, allowedFlags = []) {
+  assert.equal(new Set(args).size, args.length, 'Duplicate release argument');
+  const selections = args.filter(arg => arg.startsWith('--site='));
+  assert.ok(selections.length <= 1, 'Select at most one site');
+  assert.ok(args.every(arg => allowedFlags.includes(arg) || arg.startsWith('--site=')), 'Unknown release argument');
+  if (!selections.length) return [...siteIds];
+  const id = selections[0].slice('--site='.length);
+  assert.ok(siteIds.includes(id), 'Site must be materials or sample');
+  return [id];
+}
 export const sources = { materials: 'materials/dist', sample: 'sample/website/dist' };
 export const backend = {
   bucket: 'terraform-state-bucket-366950153268-ap-northeast-1-an',

@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "export": "node --import tsx src/generate.ts"
+    "export": "node --import tsx src/generate.ts",
+    "preview": "node --import tsx scripts/preview.ts"
   },
   "dependencies": {
     "@ai-guide/shared": "*",

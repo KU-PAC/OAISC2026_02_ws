@@ -1,7 +1,7 @@
 export const guide = {
-  title: '大学生のための生成AI活用ガイド',
+  title: '大学生の生成AI利用と学習成果',
   question: 'AIを使った後、自分で説明できますか。',
-  subtitle: '学習・レポート・研究・就活で、自分の理解を育てるために。',
+  subtitle: '国内の利用実態・検証技能と、海外実験研究から考える実践と評価。',
   message: 'AI利用中の成果と、AIなしで発揮できる自分の力を分けて確かめる。',
   action: '次の課題で試し、最後にAIを閉じて説明する。',
   proposal: '元レポートの提案をもとに構成。学習効果を保証する手法ではありません。',
@@ -59,11 +59,36 @@ export const sources = [
   { id: 'coop61', title: '全国大学生協連「第61回学生生活実態調査 概要報告」', url: 'https://www.univcoop.or.jp/vision/vision_1896.html', detail: '2025年10〜11月調査／2026年2月24日公表。2025年92.2%、対象・回答数・標本構成の差を確認。' },
 ] as const;
 
-export const videoCopy = {
-  first: 'AIを使った後、\n自分で説明できますか。',
-  think: 'まず、自分で考える',
-  discuss: 'AIにヒント・反論を\n求める',
-  verify: '出典を確かめ、\n自分で説明する',
-  end: '次の課題で試そう',
-  credit: '元レポートの提案を要約',
-};
+// 説明用に構成した原稿と対話。実在の学生・AIサービスの利用記録ではない。
+export const workedExample = {
+  label: 'レポートの論証を点検する｜説明用の作例',
+  before: '生成AIの利用経験が増えている。だから、学生の学力も向上した。',
+  premise: '生成AIの利用経験が増えている。',
+  leap: 'だから、学生の学力も向上した。',
+  prompt: 'この主張の論理の飛躍と、確かめるべき根拠を指摘してください。',
+  response: '利用経験と学力は別の指標です。学力の変化を示す根拠はありますか。',
+  after: '生成AIの利用経験は広がっている。学習成果への影響は、別の指標で確かめる必要がある。',
+  reason: 'このグラフが示すのは利用経験率。学力の変化や、AIによる因果効果は読み取れない。',
+  evidence: [
+    { field: '何を測ったか', value: '生成AIの利用経験率' },
+    { field: '誰の回答か', value: '各年の調査対象の学生' },
+    { field: '読み取れる範囲', value: '利用経験の広がり' },
+  ],
+  source: '全国大学生協連・第60回／第61回学生生活実態調査 概要報告',
+} as const;
+
+// 工程の説明では「すること」と「残るもの」を対応させる。
+export const workflow = [
+  { self: '目的・仮説を書く', ai: 'まだ使わない', artifact: '初稿・疑問', label: '準備' },
+  { self: '指摘を吟味する', ai: 'ヒント・反論', artifact: '検討する論点', label: '対話' },
+  { self: '原典・実行で照合', ai: '確認項目を整理', artifact: '根拠のメモ', label: '検証' },
+  { self: '採否を決めて修正', ai: '比較案を出す', artifact: '修正稿と理由', label: '修正' },
+  { self: 'AIを閉じて説明', ai: '類題を用意', artifact: '自力の説明', label: '再現' },
+  { self: '授業の指定に従う', ai: '利用記録を整理', artifact: '利用の記録', label: '開示' },
+] as const;
+
+export const evaluation = [
+  { when: '取り組み中', name: '時間', question: '検証まで含めて、どれだけかかった？', record: '調査・作成・検証の時間' },
+  { when: '提出前', name: '品質', question: '主張と根拠は対応している？', record: '評価基準・引用・修正理由' },
+  { when: '翌日・後日', name: '自力での再現', question: 'AIなしで、理由まで説明できる？', record: '自分の言葉での説明・類題' },
+] as const;

@@ -44,7 +44,7 @@ try {
       assert.equal(await page.locator('.presentation').count(), 1);
       assert.equal(await page.locator('.steps > li').count(), 0);
     } else {
-      assert.equal(await page.title(), '大学生のための生成AI活用ガイド');
+      assert.equal(await page.title(), '大学生の生成AI利用と学習成果');
       assert.equal(await page.locator('.steps > li').count(), 6);
       assert.equal(await page.locator('.presentation').count(), 0);
       for (const [suffix, magic, offset] of [['pdf', '%PDF', 0], ['pptx', 'PK', 0], ['mp4', 'ftyp', 4]]) {

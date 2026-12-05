@@ -5,8 +5,17 @@ import os from 'node:os';
 import path from 'node:path';
 import {
   loadConfig, validateConfig, destinations, certificateCovers, cacheControl, contentType,
-  inventory, uploadCommands, validateTargets, backend, infraRoot,
+  inventory, uploadCommands, validateTargets, selectSites, backend, infraRoot,
 } from '../lib.mjs';
+
+test('a sample-only release never selects materials and rejects ambiguous destinations', () => {
+  assert.deepEqual(selectSites([]), ['materials', 'sample']);
+  assert.deepEqual(selectSites(['--execute', '--site=sample'], ['--execute']), ['sample']);
+  assert.deepEqual(selectSites(['--site=materials']), ['materials']);
+  for (const args of [['--site=other'], ['--site='], ['--site=materials', '--site=sample'], ['--site=sample', '--site=sample'], ['--unknown']]) {
+    assert.throws(() => selectSites(args));
+  }
+});
 
 test('reference parameters are filled and the two websites have distinct destinations', () => {
   const config = loadConfig({});

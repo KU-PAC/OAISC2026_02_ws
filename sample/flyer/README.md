@@ -1,17 +1,19 @@
-# A4チラシ
+# A4研究ブリーフ
 
-`sample/` で依存関係を導入し、以下を実行します。
+`sample/` で以下を実行します。
 
 ```sh
 npm run dev:flyer
 npm run export:flyer
 ```
 
-プレビューは `http://127.0.0.1:4174`。画面上の「印刷する」でも印刷できます。書き出し処理は別のローカルサーバーを起動・終了するため、プレビューの事前起動は不要です。
+プレビューは `http://127.0.0.1:4174`。生成時は別のローカルサーバーを自動起動・終了します。
 
 - [A4 PDF](output/ai-guide.pdf)
 - [確認用PNG](output/ai-guide.png)
 
-編集先は `src/main.tsx`（構成）、`src/copy.ts`（紙面用短縮原稿）、`src/style.css`（mm・pt）。Chromiumの検出・導入方法は [全体README](../README.md) を参照してください。
+利用経験率、検証・引用知識、実験の推定効果・信頼区間の3図、代替／補完の比較表、6手順と評価指標をA4縦1ページに配置しています。
 
-出力後はPDFを実寸で開き、文字と端の欠けを確認します。Webの配布ファイルも更新する場合は `sample/` で `npm run sync:downloads` の後、Webを再ビルドします。[仕様](spec.md)・[設計](design.md) を合わせて更新してください。
+編集先は `src/main.tsx` と `src/style.css`。数値・条件は `../shared/research.ts`、SVGは `../shared/figures.tsx`。原典は [確認記録](../references/sources.md) を参照。生成時に実寸・紙面超過・3点のベクター図を検証します。
+
+出力後はPDFを実寸で確認してください。Webの配布ファイルを更新する場合は `npm run sync:downloads` とWebビルドを実行します。[仕様](spec.md)・[設計](design.md) も参照してください。

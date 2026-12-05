@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { hash, loadConfig, readManifest, terraformTargets, siteIds, buildRoot } from './lib.mjs';
+import { hash, loadConfig, readManifest, terraformTargets, selectSites, buildRoot } from './lib.mjs';
 
-assert.equal(process.argv.length, 2, 'Usage: node verify.mjs');
+const selectedSites = selectSites(process.argv.slice(2));
 const config = loadConfig();
 const manifest = await readManifest(config);
 const targets = terraformTargets(config);
@@ -11,7 +11,7 @@ const targets = terraformTargets(config);
 async function request(url, options = {}) {
   return fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(30000), ...options });
 }
-for (const id of siteIds) {
+for (const id of selectedSites) {
   const origin = targets[id].url;
   const listing = manifest.sites[id].files;
   let index = 0;
